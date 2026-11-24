@@ -2,7 +2,7 @@
  * Network first: always try for the newest files and keep a copy; only fall back to the
  * saved copy when offline. That way updates are never hidden behind an old cache.
  * It never touches your garden data, which lives in the browser's localStorage. */
-const CACHE = "rooted-v1";
+const CACHE = "rooted-v2";
 const CORE = [
   "./", "index.html", "app.html", "manifest.webmanifest",
   "css/base.css", "css/landing.css", "css/app.css",
