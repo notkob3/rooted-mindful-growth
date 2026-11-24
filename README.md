@@ -72,7 +72,7 @@ Keyboard navigation, visible focus, labelled controls, a skip link, live-region 
 
 ## Launch checklist (done)
 
-- **Pages:** `privacy.html`, `terms.html` and a custom `404.html` (Vercel serves it automatically, and so does the dev server). The contact lines use a `[your contact email]` placeholder to fill in.
+- **Pages:** `privacy.html`, `terms.html` and a custom `404.html` (Vercel serves it automatically, and so does the dev server). Questions go to the contact email at the bottom of each page.
 - **Privacy notice:** `js/notice.js` shows a one-time "No cookies, no tracking" notice. Rooted sets no cookies and has no tracking, so there is nothing to consent to. If analytics are ever added, this must become an opt-in consent banner.
 - **SEO:** titles, descriptions, canonical links, Open Graph and Twitter tags, `sitemap.xml` and `robots.txt`.
 - **Security:** no secrets in the frontend. HTTPS is enforced by Vercel (HSTS), and `vercel.json` adds security headers.
