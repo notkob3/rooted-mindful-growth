@@ -764,7 +764,7 @@
 
       form.reset();
       count.textContent = "0 / 280";
-      const todaysNow = state.entries.filter((x) => entryDay(x) === today).sort(byNewest);
+      const todaysNow = state.entries.filter((x) => entryDay(x) === dayKey(new Date())).sort(byNewest);
       $("#todayList").innerHTML = todaysNow.map((x) => winItem(x)).join("");
       $("#todayList .win").classList.add("is-new");
       $("#week").innerHTML = weekHTML();
@@ -793,7 +793,7 @@
 
     $$(".mood-opt input", view).forEach((r) =>
       r.addEventListener("change", () => {
-        state.moods[today] = r.value;
+        state.moods[dayKey(new Date())] = r.value;
         save();
         toast("Thanks for checking in.");
       })
@@ -900,6 +900,44 @@
     $("#view").addEventListener("click", homeClicks);
     window.addEventListener("hashchange", () => route(true));
     route(false);
+    watchDay(today);
+  }
+
+  /* The page can stay open past midnight, or a phone can resume the app days later
+     without reloading it. Check the date when the app comes back into view and every
+     30 seconds, and redraw the page once the day has changed so "today" is really today. */
+  function watchDay(start) {
+    let shown = start;
+    let pending = false;
+    const busy = () => {
+      if (document.querySelector("dialog[open]")) return true;
+      const a = document.activeElement;
+      return !!(a && /^(TEXTAREA|INPUT)$/.test(a.tagName) && a.value && a.type !== "radio");
+    };
+    const check = () => {
+      if (document.hidden) return;
+      const now = dayKey(new Date());
+      if (now === shown && !pending) return;
+      if (now !== shown) {
+        const gap = (parseDay(now) - parseDay(shown)) / 86400000;
+        welcomeBack = gap >= 2;
+        shown = now;
+        pending = true;
+      }
+      if (busy()) return; // don't wipe a win someone is typing; try again on the next check
+      pending = false;
+      if (state.profile) {
+        const p = currentPlant();
+        if (p) syncStage(p);
+        state.lastVisit = now;
+        save();
+        route(false);
+      }
+    };
+    document.addEventListener("visibilitychange", check);
+    window.addEventListener("focus", check);
+    window.addEventListener("pageshow", check);
+    setInterval(check, 30000);
   }
 
   /* Public API for views.js */
