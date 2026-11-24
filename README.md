@@ -4,7 +4,9 @@ A gentle daily-reflection website. Write down everyday achievements and watch an
 
 ## Run it
 
-No install or build step. Either:
+Live at **https://rooted-mindful-growth.vercel.app** (deployed by Vercel from `site/` on every push to `main`).
+
+No install or build step to run it locally. Either:
 
 - open `site/index.html` in a browser, or
 - run the tiny local server and visit http://localhost:5480
