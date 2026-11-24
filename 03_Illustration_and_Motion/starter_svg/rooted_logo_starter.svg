@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="150" viewBox="0 0 500 150" role="img" aria-label="Rooted starter logo">
+  <title>Rooted logo starting point</title>
+  <g id="brand-mark"><path d="M82 53 Q47 19 34 39 Q36 66 80 75Z" fill="#7BAE52"/><path d="M83 57 Q97 22 126 29 Q135 62 85 76Z" fill="#92BD64"/><path d="M83 69 L83 98" stroke="#305D4C" stroke-width="9" stroke-linecap="round"/></g>
+  <g id="wordmark"><text x="149" y="104" fill="#305D4C" font-family="Nunito,Arial,sans-serif" font-size="76" font-weight="900" letter-spacing="-3">rooted.</text></g>
+</svg>

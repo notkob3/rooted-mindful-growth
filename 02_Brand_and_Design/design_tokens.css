@@ -1,0 +1,18 @@
+/* Rooted starter design tokens — review contrast before production */
+:root {
+  --rooted-forest: #305D4C;
+  --rooted-sage: #A8BDA5;
+  --rooted-cream: #F8F5EC;
+  --rooted-terracotta: #CB9277;
+  --rooted-lavender: #D9D3E9;
+  --rooted-charcoal: #2F3B34;
+  --rooted-font: "Nunito", system-ui, -apple-system, sans-serif;
+  --rooted-space-1: 8px;
+  --rooted-space-2: 12px;
+  --rooted-space-3: 16px;
+  --rooted-space-4: 24px;
+  --rooted-space-5: 32px;
+  --rooted-radius-card: 24px;
+  --rooted-radius-input: 16px;
+  --rooted-radius-pill: 999px;
+}

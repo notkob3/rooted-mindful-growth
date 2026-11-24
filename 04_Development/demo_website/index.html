@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rooted — Small Wins. Real Growth.</title><meta name="description" content="A tiny Rooted product concept demo for celebrating everyday wins.">
+<link rel="stylesheet" href="styles.css"></head><body>
+<header class="nav"><a class="logo" href="#home" aria-label="Rooted home"><span aria-hidden="true">🌱</span> rooted.</a>
+<nav aria-label="Primary navigation"><a href="#how">How It Works</a><a href="#garden">My Plant</a><a href="#wins">My Wins</a></nav>
+<a class="nav-cta" href="#wins">Start Growing</a></header>
+<main id="home">
+  <section class="hero" aria-labelledby="hero-heading"><div class="hero-copy">
+    <p class="eyebrow">A little kindness for your day</p>
+    <h1 id="hero-heading">Your growth starts with the <span>little things.</span></h1>
+    <p class="lead">Celebrate your everyday achievements and watch your plant grow, one gentle step at a time.</p>
+    <div class="actions"><a href="#wins" class="button button-primary">Start Growing</a><a href="#how" class="button button-ghost">See How It Works</a></div>
+  </div><div class="plant-area" id="garden" aria-label="Your illustrated plant">
+    <div class="cloud cloud-a" aria-hidden="true"></div><div class="cloud cloud-b" aria-hidden="true"></div>
+    <div class="flower flower-left" aria-hidden="true">✿</div><div class="flower flower-right" aria-hidden="true">✿</div>
+    <svg id="plant-illustration" viewBox="0 0 480 490" role="img" aria-labelledby="plant-title"><title id="plant-title">A green sprout in a terracotta pot</title>
+      <ellipse cx="241" cy="445" rx="140" ry="23" fill="#4A833F" opacity=".15" />
+      <g class="pot"><path d="M142 292H342L319 410Q315 431 290 433H198Q171 431 168 410Z" fill="#CB9277"/><path d="M315 318L300 408Q297 419 289 423L317 409L342 292Z" fill="#A96C56" opacity=".5"/>
+      <ellipse cx="242" cy="290" rx="116" ry="28" fill="#ECAB85"/><ellipse cx="242" cy="290" rx="97" ry="17" fill="#805039"/><path d="M126 291v29q4 24 29 26h172q27-4 31-28v-27q-4 26-31 28H155q-25 0-29-28Z" fill="#DA916D"/></g>
+      <g class="plant-sway"><path d="M240 292Q227 212 260 154" fill="none" stroke="#78AA42" stroke-width="23" stroke-linecap="round"/>
+      <g class="leaf leaf-left"><path d="M259 169C196 68 111 92 98 133c-12 45 61 104 122 84 26-8 34-32 39-48Z" fill="#89C148"/><path d="M231 189c-37-32-72-42-114-45 34 52 77 67 112 58Z" fill="#68A13B"/></g>
+      <g class="leaf leaf-right"><path d="M257 173C286 71 387 79 396 131c9 46-48 92-106 74-24-8-30-18-33-32Z" fill="#A0CF52"/><path d="M279 192c25-35 71-53 105-51-11 48-52 72-102 63Z" fill="#7FB842"/></g>
+      <g class="plant-face"><path d="M305 151q8-12 17 0M348 150q8-12 17 0" fill="none" stroke="#305D4C" stroke-width="6" stroke-linecap="round"/><path d="M326 163q12 20 22 0" fill="none" stroke="#90514F" stroke-width="6" stroke-linecap="round"/></g></g>
+      <g id="growth-stars" aria-hidden="true"><path d="M91 114l-10-13M83 140l-21-2M396 90l12-20M408 112l20-2" stroke="#F6B93D" stroke-width="9" stroke-linecap="round"/></g>
+    </svg><p class="plant-label" id="plant-label">Your little sprout is ready 🌱</p>
+  </div></section>
+  <section class="content" id="how" aria-label="How Rooted works"><article class="how"><h2>Small wins. Real growth.</h2><p>1. Notice a little win. &nbsp;2. Write it down. &nbsp;3. See your plant celebrate.</p><p class="muted">Missing a day never harms your plant. Rest counts, too.</p></article></section>
+  <section id="wins" class="content columns" aria-label="Your wins and journal"><article class="panel"><p class="eyebrow">TODAY'S ACHIEVEMENTS</p><h2>What did you accomplish?</h2><form id="win-form"><label for="win-entry">Every little thing counts.</label><textarea id="win-entry" name="win" maxlength="250" rows="3" placeholder="Today, I'm proud that I..." required></textarea><button class="button button-primary" type="submit">+ Celebrate my win</button></form><p id="live-status" role="status" aria-live="polite">Your garden is always here when you're ready.</p></article>
+  <article class="panel journal"><p class="eyebrow">YOUR PRIVATE DEMO JOURNAL</p><h2>My little wins</h2><ul id="win-list"><li>No wins logged yet. Try adding one!</li></ul><button class="small-button" id="clear-wins" type="button">Clear demo entries</button><p class="muted note">Demo entries stay only in this browser. Avoid saving sensitive information here.</p></article></section>
+</main><footer>Rooted concept demo · Small Wins. Real Growth. · Not a clinical or therapy service.</footer><script src="app.js"></script></body></html>

@@ -1,0 +1,47 @@
+{
+  "project": "Rooted",
+  "tagline": "Small Wins. Real Growth.",
+  "colors": {
+    "forestGreen": "#305D4C",
+    "sageGreen": "#A8BDA5",
+    "warmCream": "#F8F5EC",
+    "terracotta": "#CB9277",
+    "softLavender": "#D9D3E9",
+    "deepCharcoal": "#2F3B34"
+  },
+  "typography": {
+    "primary": "Nunito",
+    "optionalDisplay": "Fraunces"
+  },
+  "spacingPx": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48,
+    64
+  ],
+  "cornerRadiusPx": {
+    "button": 999,
+    "card": 24,
+    "input": 16
+  },
+  "designFramesPx": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "ipadLandscape": {
+      "width": 1024
+    },
+    "ipadPortrait": {
+      "width": 768
+    },
+    "iphone": {
+      "width": 390
+    }
+  },
+  "notes": "Working design tokens, not verified WCAG combinations. Check text contrast before production."
+}
