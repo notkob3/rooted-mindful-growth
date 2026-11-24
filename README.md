@@ -34,7 +34,7 @@ node dev-server.js
 ### Growth rules
 
 - A plant grows by the number of **different days** with at least one win: 1 → Sprout, 3 → Growing, 6 → Thriving, 10 → Blooming. Logging many wins in a day doesn't speed it up.
-- Missed days, edits and deletions never shrink or reset a plant.
+- Missed days and breaks never shrink or reset a plant. Deleting wins can move a growing plant back a stage (the delete dialog says so first). Plants already moved to the garden keep their bloom.
 - A bloomed plant can move to My Garden, and a new seed is planted.
 
 ### Plant types and unlocks

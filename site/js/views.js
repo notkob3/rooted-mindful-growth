@@ -143,15 +143,27 @@
       if (!entry) return;
 
       if (act.dataset.act === "delete") {
+        // Work out up front whether this deletion moves the plant back a stage.
+        const plant = state.plants.find((p) => p.id === entry.plantId);
+        const growing = plant && !plant.bloomedAt;
+        const daysAfter = new Set(state.entries.filter((x) => x.plantId === entry.plantId && x.id !== entry.id).map(R.entryDay)).size;
+        const stageAfter = growing ? R.stageForDays(daysAfter) : plant ? plant.stage : 0;
+        const shrinks = growing && stageAfter < plant.stage;
+        const growthNote = !growing
+          ? ""
+          : shrinks
+          ? ` It was your only win that day, so <strong>${esc(plant.name)}</strong> will go back to the ${Art.STAGES[stageAfter].label} stage.`
+          : ` ${esc(plant.name)} will stay at the ${Art.STAGES[plant.stage].label} stage.`;
         R.confirmModal(
-          { title: "Delete this win?", body: `“${esc(entry.text)}” will be removed from your journal. This can't be undone. Your plant won't shrink.`, confirm: "Delete win", danger: true },
+          { title: "Delete this win?", body: `“${esc(entry.text)}” will be removed from your journal. This can't be undone.${growthNote}`, confirm: "Delete win", danger: true },
           () => {
             state.entries = state.entries.filter((x) => x.id !== entry.id);
+            if (growing) R.syncStage(plant);
             R.save();
             paint();
             $("#dayTitle", day).setAttribute("tabindex", "-1");
             $("#dayTitle", day).focus();
-            R.toast("Win deleted.");
+            R.toast(shrinks ? `Win deleted. ${plant.name} is back to ${Art.STAGES[stageAfter].label}.` : "Win deleted.");
           }
         );
       }

@@ -5,7 +5,7 @@
  * (export/restore) move a garden between devices, and persistent storage is requested.
  * Growth rule: a plant grows by the number of *different days* with at least one
  * win — not by how many wins you log — so there's no reason to pile on entries.
- * Missed days, edits and deletions never shrink a plant.
+ * Missed days and edits never shrink a plant; deleting wins can move it back a stage.
  */
 (function () {
   "use strict";
@@ -228,11 +228,17 @@
   const currentPlant = () => state.plants.find((p) => p.id === state.currentPlantId) || null;
   const plantEntries = (p) => state.entries.filter((e) => e.plantId === p.id);
   const winDays = (p) => new Set(plantEntries(p).map(entryDay)).size;
-  function computeStage(p) {
-    const days = winDays(p);
+  function stageForDays(days) {
     let s = 0;
     THRESHOLDS.forEach((t, i) => { if (days >= t) s = i; });
-    return Math.max(s, p.stage || 0); // never shrinks
+    return s;
+  }
+  /* A growing plant's stage always matches its days with wins, so deleting wins can move
+     it back a stage. Missed days never do (days with wins only go up by adding wins), and
+     plants already moved to the garden keep their bloom. */
+  function computeStage(p) {
+    if (p.bloomedAt) return p.stage;
+    return stageForDays(winDays(p));
   }
   function syncStage(p) {
     p.stage = computeStage(p);
@@ -870,7 +876,7 @@
   window.Rooted = {
     state, save, resetAll, esc, icon, uid, dayKey, entryDay, parseDay, fmtLong, fmtShort, fmtTime, byNewest,
     CATEGORIES, MOODS, THRESHOLDS, catByKey, moodByKey, catIcon, catPill, categoryOptions,
-    currentPlant, plantEntries, winDays, syncStage, renamePlant, moveToGarden,
+    currentPlant, plantEntries, winDays, syncStage, stageForDays, renamePlant, moveToGarden,
     exportBackup, restoreBackup, requestPersistence,
     plantArt, speciesOf, speciesName, lifetimeDays, isUnlocked, speciesPickerHTML, changeSpecies,
     toast, openModal, confirmModal, applyMotion, route,
