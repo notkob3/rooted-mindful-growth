@@ -10,6 +10,7 @@
   fill('[data-art="logo"]', Art.renderLogoMark());
   fill('[data-art="hero-scene"]', Art.renderHeroScene());
   fill('[data-art="hero-plant"]', Art.renderPlant(1, { label: "A smiling sprout in a terracotta pot" }));
+  fill('[data-art="seed-plant"]', Art.renderPlant(0, { species: "flower", crop: false, label: "A seed resting in a terracotta pot, waiting to sprout" }));
   fill('[data-art="about-plant"]', Art.renderPlant(4, { label: "A blooming plant in a terracotta pot" }));
   fill('[data-art="stages"]', [0, 1, 2, 3, 4].map(function (s) { return Art.renderPlant(s, { species: "flower", crop: false }); }).join(""));
   document.querySelectorAll("[data-icon]").forEach(function (el) { el.innerHTML = Art.icon(el.getAttribute("data-icon")); });

@@ -18,6 +18,7 @@
   <meta name="theme-color" content="#F8F5EC" />
   <script>/* apply saved or system theme before first paint (no flash) */(function(){try{var t=localStorage.getItem("rooted:theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(t==="dark")document.documentElement.classList.add("dark");}catch(e){}})();</script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -35,7 +36,7 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="index.html"><img class="logo-img logo-img-light" src="assets/logo/rooted-logo.png?v=4" alt="Rooted: Mindful Growth" width="877" height="240" /><img class="logo-img logo-img-dark" src="assets/logo/rooted-logo-dark.png?v=4" alt="Rooted: Mindful Growth" width="877" height="240" /></a>
+      <a class="logo" href="index.html"><img class="logo-img logo-img-light" src="assets/logo/rooted-logo.png?v=5" alt="Rooted: Mindful Growth" width="614" height="168" loading="lazy" decoding="async" /><img class="logo-img logo-img-dark" src="assets/logo/rooted-logo-dark.png?v=5" alt="Rooted: Mindful Growth" width="614" height="168" loading="lazy" decoding="async" /></a>
       <button class="icon-btn menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span data-icon="menu"></span></button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <a href="#how">How It Works</a>
@@ -151,7 +152,8 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <a class="logo logo-sm" href="index.html"><img class="logo-img logo-img-light" src="assets/logo/rooted-logo.png?v=4" alt="Rooted: Mindful Growth" width="877" height="240" /><img class="logo-img logo-img-dark" src="assets/logo/rooted-logo-dark.png?v=4" alt="Rooted: Mindful Growth" width="877" height="240" /></a>
+      <a class="logo logo-sm" href="index.html"><img class="logo-img logo-img-light" src="assets/logo/rooted-logo.png?v=5" alt="Rooted: Mindful Growth" width="614" height="168" loading="lazy" decoding="async" /><img class="logo-img logo-img-dark" src="assets/logo/rooted-logo-dark.png?v=5" alt="Rooted: Mindful Growth" width="614" height="168" loading="lazy" decoding="async" /></a>
+      <nav class="footer-links" aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a></nav>
       <p>Small Wins. Real Growth. · No account needed: your garden stays on your device, and you can back it up anytime.</p>
     </div>
   </footer>
@@ -160,5 +162,6 @@
   <script src="js/theme-toggle.js"></script>
   <script src="js/art.js"></script>
   <script src="js/landing.js"></script>
+  <script src="js/notice.js"></script>
 </body>
 </html>

@@ -150,7 +150,7 @@
     return (
       '<svg class="plant-svg plant-species" viewBox="' + f[0] + " " + top + " " + f[1] + " " + h + '" role="img" aria-label="' + label + '" data-stage="' + STAGES[stage].key + '" data-species="' + id + '">' +
       '<g class="plant-root" style="transform-origin:' + origin + '"><g class="greens" style="transform-origin:' + origin + '">' +
-      '<image href="assets/plants/' + id + "/stage_" + (stage + 1) + '.svg?v=4" x="0" y="0" width="512" height="512"/>' +
+      '<image href="assets/plants/' + id + "/stage_" + (stage + 1) + '.svg?v=5" x="0" y="0" width="512" height="512"/>' +
       "</g></g></svg>"
     );
   }

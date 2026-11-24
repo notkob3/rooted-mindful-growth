@@ -1,0 +1,6 @@
+# Rooted: Mindful Growth
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+Sitemap: https://rooted-mindful-growth.vercel.app/sitemap.xml

@@ -338,12 +338,40 @@
    * A submit button with value="cancel" closes it; any other submit calls onSubmit(formData).
    * Return false from onSubmit to keep the dialog open.
    */
+  /** Show (or clear, with no message) an inline error under a field. Returns false so
+   *  callers can `return fieldError(...)` to stop a submit. */
+  function fieldError(input, msg) {
+    if (!input) return false;
+    const errId = (input.id || "field") + "-error";
+    let p = document.getElementById(errId);
+    if (!msg) {
+      if (p) p.remove();
+      input.removeAttribute("aria-invalid");
+      if (input.getAttribute("aria-describedby") === errId) input.removeAttribute("aria-describedby");
+      return true;
+    }
+    if (!p) {
+      p = document.createElement("p");
+      p.id = errId;
+      p.className = "field-error";
+      p.setAttribute("role", "alert");
+      input.insertAdjacentElement("afterend", p);
+    }
+    p.textContent = msg;
+    input.setAttribute("aria-invalid", "true");
+    input.setAttribute("aria-describedby", errId);
+    input.addEventListener("input", () => fieldError(input, null), { once: true });
+    input.focus();
+    return false;
+  }
+
   function openModal(html, onSubmit, opts = {}) {
     const modal = $("#modal");
     const opener = document.activeElement;
     modal.classList.toggle("modal-wide", !!opts.wide);
     modal.innerHTML = html;
     const form = $("form", modal);
+    form.noValidate = true;
     form.addEventListener("submit", (e) => {
       const action = e.submitter && e.submitter.value;
       if (action === "cancel") return;
@@ -470,7 +498,7 @@
           <div id="obPreview">${Art.renderPlant(4, { species: "flower" })}</div>
           <figcaption id="obCaption">Your flower, fully bloomed</figcaption>
         </figure>
-        <form id="obForm" class="onboard-form">
+        <form id="obForm" class="onboard-form" novalidate>
           <p class="eyebrow">Welcome to Rooted</p>
           <h1 id="ob-title">Meet your plant.</h1>
           <p class="onboard-lead">Every plant starts as a seed. Each day you add a win, it grows a little. Miss a day? It'll wait for you.</p>
@@ -487,7 +515,7 @@
             <p class="field-hint">They all grow at the same pace. You can change it later, and more plants unlock as you go.</p>
             ${speciesPickerHTML("species", "flower", { starterOnly: true })}
           </fieldset>
-          <p class="privacy-line">${icon("lock")}<span>No account needed. Your garden lives on this device and is never uploaded. You can back it up anytime in Profile.</span></p>
+          <p class="privacy-line">${icon("lock")}<span>No account needed. Your garden lives on this device and is never uploaded. You can back it up anytime in Profile. <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a></span></p>
           <button class="btn btn-lg" type="submit">Plant my seed</button>
           <p class="restore-line">New phone or browser? <button class="link-btn" type="button" id="obRestore">Restore a backup</button></p>
         </form>
@@ -501,6 +529,7 @@
     $("#obForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
+      if (!String(fd.get("plant") || "").trim()) return fieldError($("#obPlant"), "Give your plant a name, like Sprouty.");
       state.profile = { name: String(fd.get("name") || "").trim(), createdAt: new Date().toISOString() };
       newPlant(String(fd.get("plant") || "").trim() || "Sprouty", String(fd.get("species") || "classic"));
       state.lastVisit = dayKey(new Date());
@@ -804,7 +833,7 @@
       </form>`,
       (fd) => {
         const n = String(fd.get("name") || "").trim();
-        if (!n) return false;
+        if (!n) return fieldError($("#mName"), "Give your plant a name.");
         p.name = n;
         save();
         after && after();
@@ -834,7 +863,8 @@
       (fd) => {
         const n = String(fd.get("name") || "").trim();
         const sp = String(fd.get("species") || "");
-        if (!n || !Art.SPECIES[sp] || !isUnlocked(sp)) return false;
+        if (!n) return fieldError($("#mNew"), "Give your new plant a name.");
+        if (!Art.SPECIES[sp] || !isUnlocked(sp)) return false;
         p.bloomedAt = new Date().toISOString();
         newPlant(n, sp);
         save();
@@ -877,7 +907,7 @@
     state, save, resetAll, esc, icon, uid, dayKey, entryDay, parseDay, fmtLong, fmtShort, fmtTime, byNewest,
     CATEGORIES, MOODS, THRESHOLDS, catByKey, moodByKey, catIcon, catPill, categoryOptions,
     currentPlant, plantEntries, winDays, syncStage, stageForDays, renamePlant, moveToGarden,
-    exportBackup, restoreBackup, requestPersistence,
+    exportBackup, restoreBackup, requestPersistence, fieldError,
     plantArt, speciesOf, speciesName, lifetimeDays, isUnlocked, speciesPickerHTML, changeSpecies,
     toast, openModal, confirmModal, applyMotion, route,
     register: (name, fn) => { VIEWS[name] = fn; },

@@ -171,7 +171,7 @@
       if (act.dataset.act === "edit") {
         li.classList.add("editing");
         li.innerHTML = `
-          <form class="edit-form">
+          <form class="edit-form" novalidate>
             <label class="visually-hidden" for="ed-${entry.id}">Edit your win</label>
             <textarea class="textarea" id="ed-${entry.id}" maxlength="280" rows="2" required>${esc(entry.text)}</textarea>
             <div class="edit-row">
@@ -189,7 +189,7 @@
         form.addEventListener("submit", (ev) => {
           ev.preventDefault();
           const text = ta.value.trim();
-          if (!text) { ta.focus(); return; }
+          if (!text) { R.fieldError(ta, "Write a few words about your win."); return; }
           entry.text = text;
           entry.category = $("select", form).value || null;
           entry.updatedAt = new Date().toISOString();
@@ -413,6 +413,7 @@
             <li>Nothing is uploaded, shared or used for analytics. Backup files stay wherever you save them.</li>
             <li>Clearing this browser's data erases your garden, so keep a backup if you'd like to be safe.</li>
           </ul>
+          <p class="field-hint">Read the full <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Use</a>.</p>
           <div class="btn-row">
             <button class="btn btn-danger btn-sm" type="button" id="pfDelete">${icon("trash")} Delete everything</button>
           </div>

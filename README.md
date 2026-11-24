@@ -70,6 +70,15 @@ Keyboard navigation, visible focus, labelled controls, a skip link, live-region 
 - **Protection:** the app asks the browser for persistent storage, so it won't auto-clear the garden (Safari can otherwise clear it after about 7 idle days).
 - **Home screen:** `manifest.webmanifest`, icons in `assets/icons/`, and `sw.js` make Rooted installable and openable offline. The service worker is network-first, so updates always load when online.
 
+## Launch checklist (done)
+
+- **Pages:** `privacy.html`, `terms.html` and a custom `404.html` (Vercel serves it automatically, and so does the dev server). The contact lines use a `[your contact email]` placeholder to fill in.
+- **Privacy notice:** `js/notice.js` shows a one-time "No cookies, no tracking" notice. Rooted sets no cookies and has no tracking, so there is nothing to consent to. If analytics are ever added, this must become an opt-in consent banner.
+- **SEO:** titles, descriptions, canonical links, Open Graph and Twitter tags, `sitemap.xml` and `robots.txt`.
+- **Security:** no secrets in the frontend. HTTPS is enforced by Vercel (HSTS), and `vercel.json` adds security headers.
+- **Accessibility:** every image has alt text, decorative graphics are hidden from screen readers, all text meets WCAG AA contrast in both themes, and forms show inline errors that screen readers announce.
+- **Performance:** logos are resized and only the current theme's logo loads; plant SVGs are minified. On a throttled slow-phone test, the largest content shows in under 1 second with almost no layout shift.
+
 ## Privacy
 
 This is a prototype. Everything is saved in the browser's `localStorage` on one device. There are no accounts and nothing is uploaded. It isn't a secure account system, therapy, or medical care.
