@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 450" width="1200" height="450" role="img" aria-label="rooted. Mindful Growth"><title>Rooted: Mindful Growth logo with clean short stem between the o letters</title>
+<defs><linearGradient id="textG" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#246647"/><stop offset="1" stop-color="#0C432E"/></linearGradient><linearGradient id="sproutG" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#B8E965"/><stop offset=".7" stop-color="#70C339"/><stop offset="1" stop-color="#4DA53C"/></linearGradient></defs>
+<g id="wordmark" fill="url(#textG)" font-family="Inter, DejaVu Sans, sans-serif" font-weight="900" font-size="233" letter-spacing="-10">
+<text x="120" y="300">rooted.</text></g>
+<g id="sprout-between-o-letters" transform="translate(-100 0)">
+<!-- Vertical stem starts above the lowercase-o counters and ends between the two o letters. No soil. -->
+<path d="M448 213 Q450 193 446 170" stroke="#4FA842" stroke-width="17" stroke-linecap="round" fill="none"/>
+<path d="M445 180 C406 168 382 135 399 116 C421 96 456 129 445 180Z" fill="url(#sproutG)"/>
+<path d="M449 180 C489 166 507 128 485 113 C460 96 435 135 449 180Z" fill="url(#sproutG)"/>
+<path d="M410 125 Q427 126 437 146 M478 123 Q466 128 458 144" stroke="#D5F493" stroke-width="8" stroke-linecap="round" fill="none" opacity=".73"/>
+</g>
+<g id="subline" fill="#69A53D" font-family="Inter, DejaVu Sans, sans-serif" font-weight="800" font-size="66" letter-spacing="-1">
+<path d="M172 370 H285 M927 370 H1040" stroke="#8CC64B" stroke-width="11" stroke-linecap="round"/>
+<text x="308" y="389">Mindful Growth</text>
+</g></svg>

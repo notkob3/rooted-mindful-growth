@@ -223,10 +223,12 @@
         ${isCurrent ? `<button class="btn btn-soft btn-sm" type="button" data-g="rename">${icon("pencil")} Rename</button>` : ""}
       </div>
       <dl class="facts">
+        <div><dt>Plant type</dt><dd>${esc(R.speciesName(p))}</dd></div>
         <div><dt>Started</dt><dd>${R.fmtShort(new Date(p.startedAt))}</dd></div>
-        <div><dt>Stage</dt><dd>${p.stage + 1} of 5 · ${S.label}</dd></div>
+        <div><dt>Growth</dt><dd>${S.label}</dd></div>
         <div><dt>Days with wins</dt><dd>${R.winDays(p)}</dd></div>
         <div><dt>Wins</dt><dd>${entries.length}</dd></div>
+        <div><dt>Stage</dt><dd>${p.stage + 1} of 5</dd></div>
       </dl>
       <h3 class="moments-title">Journal moments</h3>
       ${moments.length
@@ -234,6 +236,29 @@
         : `<p class="day-empty">No moments yet. They'll appear here as you add wins.</p>`}
       ${isCurrent && p.stage >= 4 ? `<button class="btn" type="button" data-g="move">${icon("garden")} Move to garden & plant a new seed</button>` : ""}
       ${isCurrent && p.stage < 4 ? `<a class="btn btn-outline" href="#/home">${icon("plus")} Add a win for ${esc(p.name)}</a>` : ""}`;
+  }
+
+  /* Every plant type, with what's unlocked and how far away the rest are. */
+  function collectionHTML() {
+    const days = R.lifetimeDays();
+    const items = Art.SPECIES_ORDER.map((id) => {
+      const sp = Art.SPECIES[id];
+      const open = days >= sp.unlock;
+      const left = sp.unlock - days;
+      return `<li class="coll-item${open ? "" : " is-locked"}">
+        <span class="species-art">${Art.renderPlant(4, { species: id, crop: false, label: open ? sp.name : `${sp.name} (locked)` })}${open ? "" : `<span class="species-lock">${icon("lock")}</span>`}</span>
+        <span class="species-name">${esc(sp.name)}</span>
+        <span class="species-meta">${open ? "Unlocked" : `${left} more day${left === 1 ? "" : "s"} with wins`}</span>
+      </li>`;
+    }).join("");
+    return `
+      <section class="card collection" aria-labelledby="collTitle">
+        <div class="coll-head">
+          <h2 id="collTitle">Plant collection</h2>
+          <p class="field-hint">You've had <strong>${days}</strong> day${days === 1 ? "" : "s"} with wins in total. New plants unlock along the way, and breaks never take them back.</p>
+        </div>
+        <ul class="coll-grid">${items}</ul>
+      </section>`;
   }
 
   function renderGarden(view) {
@@ -254,7 +279,7 @@
             ${plants.map((p) => `
               <li>
                 <button type="button" class="plot" data-plant="${p.id}" aria-pressed="${p.id === gSelected}">
-                  ${Art.renderPlant(p.stage, { label: `${p.name}, ${Art.STAGES[p.stage].label.toLowerCase()}` })}
+                  ${R.plantArt(p)}
                   <span class="plot-name">${esc(p.name)}${p.id === state.currentPlantId ? ` <span class="plot-tag">Now</span>` : ""}</span>
                 </button>
               </li>`).join("")}
@@ -262,7 +287,8 @@
           </ul>
         </section>
         <section class="card plant-detail" aria-labelledby="detailTitle" aria-live="polite"></section>
-      </div>`;
+      </div>
+      ${collectionHTML()}`;
 
     const detail = $(".plant-detail", view);
     const showDetail = () => { detail.innerHTML = plantDetailHTML(state.plants.find((p) => p.id === gSelected)); };
@@ -317,11 +343,14 @@
         <section class="card" aria-labelledby="pf-plant">
           <h2 id="pf-plant" class="card-title">${icon("sprout")} Your plant</h2>
           <div class="pf-plant">
-            <div class="pf-plant-art">${Art.renderPlant(p.stage, { label: p.name })}</div>
+            <div class="pf-plant-art">${R.plantArt(p)}</div>
             <div>
               <p class="pf-plant-name">${esc(p.name)}</p>
-              <p class="field-hint">Stage ${p.stage + 1} of 5 · ${Art.STAGES[p.stage].label}</p>
-              <button class="btn btn-soft btn-sm" type="button" id="pfRename">${icon("pencil")} Rename</button>
+              <p class="field-hint">${esc(R.speciesName(p))} · Stage ${p.stage + 1} of 5 · ${Art.STAGES[p.stage].label}</p>
+              <div class="btn-row">
+                <button class="btn btn-soft btn-sm" type="button" id="pfRename">${icon("pencil")} Rename</button>
+                <button class="btn btn-outline btn-sm" type="button" id="pfSpecies">${icon("sprout")} Change plant type</button>
+              </div>
             </div>
           </div>
         </section>
@@ -336,16 +365,43 @@
           </fieldset>
         </section>
 
-        <section class="card card-sage" aria-labelledby="pf-privacy">
-          <h2 id="pf-privacy" class="card-title">${icon("shield")} Privacy & your data</h2>
+        <section class="card card-sage safe" aria-labelledby="pf-safe">
+          <h2 id="pf-safe" class="card-title">${icon("download")} Keep your garden safe</h2>
+          <p>Rooted has no accounts, so your garden lives on this device. A backup file is how you bring it to a new phone or browser.</p>
+          <div class="safe-row">
+            <div>
+              <strong>Backup</strong>
+              <p class="field-hint">${state.prefs.lastBackupAt ? "Last saved " + R.fmtShort(new Date(state.prefs.lastBackupAt)) + "." : "You haven't saved a backup yet."} ${state.entries.length} win${state.entries.length === 1 ? "" : "s"} · ${state.plants.length} plant${state.plants.length === 1 ? "" : "s"}</p>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-sm" type="button" id="pfExport">${icon("download")} Save a backup</button>
+              <button class="btn btn-outline btn-sm" type="button" id="pfRestore">Restore from a backup</button>
+            </div>
+          </div>
+          <div class="safe-row">
+            <div>
+              <strong>Protection on this device</strong>
+              <p class="field-hint" id="pfPersist">Checking…</p>
+            </div>
+            <div class="btn-row"><button class="btn btn-outline btn-sm" type="button" id="pfPersistBtn" hidden>${icon("shield")} Protect my garden</button></div>
+          </div>
+          <div class="safe-row">
+            <div>
+              <strong>Home screen</strong>
+              <p class="field-hint" id="pfInstallText">Checking…</p>
+            </div>
+            <div class="btn-row"><button class="btn btn-outline btn-sm" type="button" id="pfInstallBtn" hidden>${icon("plus")} Add to home screen</button></div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="pf-privacy">
+          <h2 id="pf-privacy" class="card-title">${icon("shield")} Privacy</h2>
           <ul class="privacy-list">
-            <li>Your wins, moods and plants are saved <strong>only in this browser</strong>, on this device.</li>
-            <li>Nothing is uploaded, shared or used for analytics.</li>
-            <li>Clearing your browser data will also erase Rooted. Export a copy if you'd like to keep it.</li>
+            <li>Your wins, moods and plants are saved <strong>only on this device</strong>, in this browser.</li>
+            <li>Nothing is uploaded, shared or used for analytics. Backup files stay wherever you save them.</li>
+            <li>Clearing this browser's data erases your garden, so keep a backup if you'd like to be safe.</li>
           </ul>
-          <p class="field-hint">${state.entries.length} win${state.entries.length === 1 ? "" : "s"} · ${state.plants.length} plant${state.plants.length === 1 ? "" : "s"} saved</p>
           <div class="btn-row">
-            <button class="btn btn-outline btn-sm" type="button" id="pfExport">${icon("download")} Export my data</button>
             <button class="btn btn-danger btn-sm" type="button" id="pfDelete">${icon("trash")} Delete everything</button>
           </div>
         </section>
@@ -364,6 +420,7 @@
       R.toast("Name saved.");
     });
     $("#pfRename", view).addEventListener("click", () => R.renamePlant(p, () => renderProfile(view)));
+    $("#pfSpecies", view).addEventListener("click", () => R.changeSpecies(p, () => renderProfile(view)));
     view.querySelectorAll('input[name="motion"]').forEach((r) =>
       r.addEventListener("change", () => {
         state.prefs.motion = r.value;
@@ -373,21 +430,46 @@
       })
     );
     $("#pfExport", view).addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `rooted-export-${R.dayKey(new Date())}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-      R.toast("Your data was exported.");
+      R.exportBackup();
+      R.toast("Backup saved. Keep that file somewhere safe.");
+      renderProfile(view);
     });
+    $("#pfRestore", view).addEventListener("click", R.restoreBackup);
+
+    // Storage protection: ask the browser not to auto-clear Rooted (e.g. Safari after idle days)
+    const persistText = $("#pfPersist", view), persistBtn = $("#pfPersistBtn", view);
+    const showPersist = (yes) => {
+      persistText.textContent = yes
+        ? "Protected: this browser won't clear your garden automatically."
+        : "Not protected yet. Some browsers clear site data after a while (Safari after about a week away).";
+      persistBtn.hidden = !!yes || !(navigator.storage && navigator.storage.persist);
+    };
+    if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(showPersist, () => showPersist(false));
+    else { persistText.textContent = "This browser doesn't offer storage protection. Keeping a backup is the safest option."; }
+    persistBtn.addEventListener("click", () =>
+      R.requestPersistence().then((yes) => {
+        showPersist(yes);
+        R.toast(yes ? "Your garden is protected on this device." : "This browser didn't allow it. Adding Rooted to your home screen usually helps.");
+      })
+    );
+
+    // Home screen install
+    const P = window.RootedPWA;
+    const installText = $("#pfInstallText", view), installBtn = $("#pfInstallBtn", view);
+    const showInstall = () => {
+      if (P.isStandalone()) { installText.textContent = "Rooted is on your home screen. Nice!"; installBtn.hidden = true; }
+      else if (P.canPrompt()) { installText.textContent = "Open Rooted like an app, and help keep your garden from being cleared."; installBtn.hidden = false; }
+      else if (P.isIOS()) { installText.innerHTML = "On iPhone or iPad: tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>. This also stops Safari from clearing your garden."; installBtn.hidden = true; }
+      else { installText.textContent = "Use your browser's menu and choose \"Install app\" or \"Add to Home Screen\"."; installBtn.hidden = true; }
+    };
+    showInstall();
+    P.onChange(showInstall);
+    installBtn.addEventListener("click", () => P.prompt().then(showInstall));
     $("#pfDelete", view).addEventListener("click", () =>
       R.confirmModal(
         {
           title: "Delete everything?",
-          body: "This permanently erases every win, mood, plant and setting from this browser. It can't be undone. You may want to export your data first.",
+          body: "This permanently erases every win, mood, plant and setting from this browser. It can't be undone. You may want to save a backup first.",
           confirm: "Delete everything",
           danger: true,
         },

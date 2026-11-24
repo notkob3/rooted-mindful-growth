@@ -3,7 +3,9 @@
 
 /* ---------- Header ---------- */
 .site-header { position: relative; z-index: 20; }
-.header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding-block: 22px; }
+.header-inner { display: flex; align-items: center; gap: var(--s3); padding-block: 22px; }
+.header-inner > .logo { margin-right: auto; }
+.menu-toggle { order: 3; }
 .site-nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 44px); }
 .site-nav > a:not(.btn) {
   font-weight: 800; color: var(--charcoal); text-decoration: none; padding: 6px 2px;
@@ -35,15 +37,28 @@
 }
 .hero-sub { margin-top: var(--s4); font-size: clamp(1.1rem, 0.95rem + 0.6vw, 1.4rem); max-width: 30ch; font-weight: 600; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s5); }
-.hero-plant { justify-self: center; width: min(100%, 520px); margin-bottom: -40px; }
+.hero-note { display: flex; align-items: center; gap: 8px; margin-top: var(--s3); color: var(--muted); font-weight: 700; font-size: 0.98rem; max-width: 40ch; }
+.hero-note .icon { color: var(--forest); flex: none; width: 18px; height: 18px; }
+/* Clouds drift slowly back and forth, each at its own pace (distances are in scene units).
+   Reduced motion stops them via the global rule in base.css. */
+.hero-bg .cloud { animation: cloud-drift var(--drift-time, 40s) ease-in-out infinite alternate; }
+.hero-bg .cloud-a { --drift: 90px; --drift-time: 38s; animation-delay: -12s; }
+.hero-bg .cloud-b { --drift: -70px; --drift-time: 29s; animation-delay: -5s; }
+.hero-bg .cloud-c { --drift: 110px; --drift-time: 46s; animation-delay: -20s; }
+@keyframes cloud-drift {
+  from { transform: translateX(calc(var(--drift, 80px) * -0.5)); }
+  to { transform: translateX(calc(var(--drift, 80px) * 0.5)); }
+}
+
+.hero-plant { justify-self: center; width: min(100%, 400px); margin-bottom: -40px; }
 .hero-plant .plant-svg { width: 100%; height: auto; overflow: visible; }
-.hero-plant .plant-root { animation: hero-bounce 5s ease-in-out infinite; transform-origin: 200px 424px; }
+.hero-plant .plant-root { animation: hero-bounce 5s ease-in-out infinite; transform-origin: 200px 396px; }
 @keyframes hero-bounce { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 0.985); } }
 
 /* ---------- Sections ---------- */
 .section { padding-block: clamp(64px, 9vw, 120px); }
 .section-tint { background: var(--warm-white); border-block: 1px solid var(--line); }
-.eyebrow { font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.85rem; color: #4E8B4A; }
+.eyebrow { font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.85rem; color: var(--green-ink); }
 .section-title { font-size: clamp(2rem, 1.3rem + 2.2vw, 2.9rem); color: var(--forest); margin-top: var(--s1); max-width: 22ch; }
 
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); margin-top: var(--s6); counter-reset: none; }
@@ -56,10 +71,10 @@
 }
 .step-art { height: 120px; border-radius: 20px; display: grid; place-items: center; }
 .step-art .icon { width: 56px; height: 56px; stroke-width: 1.8; }
-.step-art-lavender { background: var(--lavender-soft); color: #6B5BA0; }
-.step-art-sun { background: #FBF0D0; color: #B7861A; }
+.step-art-lavender { background: var(--lavender-soft); color: var(--ink-lavender); }
+.step-art-sun { background: var(--sun-soft); color: var(--ink-sun); }
 .step-art-plants { background: var(--sage-soft); display: flex; justify-content: center; align-items: flex-end; gap: 0; padding: 10px 8px 0; }
-.step-art-plants .plant-svg { width: 25%; height: auto; }
+.step-art-plants .plant-svg { height: 100%; width: auto; max-width: 20%; }
 
 .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s4); margin-top: var(--s6); }
 .feature { display: grid; gap: var(--s2); align-content: start; }
@@ -68,9 +83,9 @@
 .feature-icon { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; }
 .feature-icon .icon { width: 28px; height: 28px; }
 .fi-sage { background: var(--sage-soft); color: var(--forest); }
-.fi-lavender { background: var(--lavender-soft); color: #5C4D92; }
-.fi-terracotta { background: var(--terracotta-soft); color: #8A4E36; }
-.fi-sun { background: #FBF0D0; color: #8A6512; }
+.fi-lavender { background: var(--lavender-soft); color: var(--ink-lavender); }
+.fi-terracotta { background: var(--terracotta-soft); color: var(--ink-terracotta); }
+.fi-sun { background: var(--sun-soft); color: var(--ink-sun); }
 
 .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
 .about-copy { display: grid; gap: var(--s3); }
@@ -79,11 +94,12 @@
   display: flex; gap: var(--s2); align-items: flex-start; margin-top: var(--s2);
   background: var(--sage-soft); padding: var(--s3) var(--s4); border-radius: 18px; font-size: 0.98rem !important;
 }
-.about-note .icon { color: var(--forest); margin-top: 2px; }
+.about-note > span:first-child { flex: none; display: grid; }
+.about-note .icon { color: var(--forest); margin-top: 2px; width: 22px; height: 22px; }
 .about-art { margin: 0; padding: var(--s5) var(--s5) var(--s3); }
 .about-art .plant-svg { width: 100%; height: auto; max-width: 380px; margin-inline: auto; }
 
-.cta-band { background: var(--forest); color: #fff; padding-block: clamp(48px, 7vw, 80px); position: relative; overflow: hidden; }
+.cta-band { background: var(--cta-bg); color: #fff; padding-block: clamp(48px, 7vw, 80px); position: relative; overflow: hidden; }
 .cta-band::before, .cta-band::after {
   content: ""; position: absolute; border-radius: 50%; background: rgba(168, 189, 165, 0.18);
 }
@@ -92,13 +108,13 @@
 .cta-inner { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: var(--s4); flex-wrap: wrap; }
 .cta-band h2 { font-size: clamp(1.9rem, 1.3rem + 2vw, 2.6rem); }
 .cta-band p { margin-top: var(--s1); font-size: 1.15rem; color: #E5EDE0; }
-.cta-btn { --btn-bg: var(--cream); --btn-fg: var(--forest); }
+.cta-btn { --btn-bg: #F8F5EC; --btn-fg: #305D4C; }
 .cta-btn:hover { --btn-bg: #fff; }
 
 .site-footer { padding-block: var(--s5); }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; color: var(--muted); font-size: 0.95rem; }
 .logo-sm { font-size: 1.4rem; }
-.logo-sm .logo-mark { width: 30px; height: 30px; }
+.logo-sm .logo-img { height: 48px; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
@@ -124,14 +140,20 @@
   .hero-sub { max-width: 40ch; }
   .hero-plant { width: min(80%, 420px); margin: var(--s3) auto -8px; }
   .hero-bg svg { height: 62%; position: absolute; bottom: 0; }
+  .hero-bg .cloud-wide { display: none; } /* would sit behind the plant's rays */
 
-  .steps { grid-template-columns: 1fr; max-width: 560px; }
+  .steps { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; }
+  #how .eyebrow, #features .eyebrow { text-align: center; }
+  #how .section-title, #features .section-title { text-align: center; margin-inline: auto; }
   .about { grid-template-columns: 1fr; }
-  .about-art { max-width: 420px; }
+  .about-copy { text-align: center; justify-items: center; }
+  .about-copy .section-title { margin-inline: auto; }
+  .about-note { text-align: left; max-width: 56ch; }
+  .about-art { width: 100%; max-width: 420px; justify-self: center; }
 }
 
 @media (max-width: 600px) {
-  .logo { font-size: 1.6rem; }
+  .logo-img { height: 52px; }
   .hero h1 { font-size: clamp(2.3rem, 1.2rem + 6vw, 2.9rem); }
   .hero-ctas { flex-direction: column; }
   .hero-ctas .btn { width: 100%; }

@@ -1,0 +1,46 @@
+species,stage,stage_name,access,filename
+Flower,1,seed,Starter,02_SVG_PLANTS/flower/flower_stage_01_seed.svg
+Flower,2,sprout,Starter,02_SVG_PLANTS/flower/flower_stage_02_sprout.svg
+Flower,3,growing,Starter,02_SVG_PLANTS/flower/flower_stage_03_growing.svg
+Flower,4,thriving,Starter,02_SVG_PLANTS/flower/flower_stage_04_thriving.svg
+Flower,5,blooming,Starter,02_SVG_PLANTS/flower/flower_stage_05_blooming.svg
+Succulent,1,seed,Starter,02_SVG_PLANTS/succulent/succulent_stage_01_seed.svg
+Succulent,2,sprout,Starter,02_SVG_PLANTS/succulent/succulent_stage_02_sprout.svg
+Succulent,3,growing,Starter,02_SVG_PLANTS/succulent/succulent_stage_03_growing.svg
+Succulent,4,thriving,Starter,02_SVG_PLANTS/succulent/succulent_stage_04_thriving.svg
+Succulent,5,blooming,Starter,02_SVG_PLANTS/succulent/succulent_stage_05_blooming.svg
+Monstera,1,seed,Starter,02_SVG_PLANTS/monstera/monstera_stage_01_seed.svg
+Monstera,2,sprout,Starter,02_SVG_PLANTS/monstera/monstera_stage_02_sprout.svg
+Monstera,3,growing,Starter,02_SVG_PLANTS/monstera/monstera_stage_03_growing.svg
+Monstera,4,thriving,Starter,02_SVG_PLANTS/monstera/monstera_stage_04_thriving.svg
+Monstera,5,blooming,Starter,02_SVG_PLANTS/monstera/monstera_stage_05_blooming.svg
+Cactus,1,seed,Starter,02_SVG_PLANTS/cactus/cactus_stage_01_seed.svg
+Cactus,2,sprout,Starter,02_SVG_PLANTS/cactus/cactus_stage_02_sprout.svg
+Cactus,3,growing,Starter,02_SVG_PLANTS/cactus/cactus_stage_03_growing.svg
+Cactus,4,thriving,Starter,02_SVG_PLANTS/cactus/cactus_stage_04_thriving.svg
+Cactus,5,blooming,Starter,02_SVG_PLANTS/cactus/cactus_stage_05_blooming.svg
+Sunflower,1,seed,Unlockable,02_SVG_PLANTS/sunflower/sunflower_stage_01_seed.svg
+Sunflower,2,sprout,Unlockable,02_SVG_PLANTS/sunflower/sunflower_stage_02_sprout.svg
+Sunflower,3,growing,Unlockable,02_SVG_PLANTS/sunflower/sunflower_stage_03_growing.svg
+Sunflower,4,thriving,Unlockable,02_SVG_PLANTS/sunflower/sunflower_stage_04_thriving.svg
+Sunflower,5,blooming,Unlockable,02_SVG_PLANTS/sunflower/sunflower_stage_05_blooming.svg
+Lavender Bush,1,seed,Unlockable,02_SVG_PLANTS/lavender_bush/lavender_bush_stage_01_seed.svg
+Lavender Bush,2,sprout,Unlockable,02_SVG_PLANTS/lavender_bush/lavender_bush_stage_02_sprout.svg
+Lavender Bush,3,growing,Unlockable,02_SVG_PLANTS/lavender_bush/lavender_bush_stage_03_growing.svg
+Lavender Bush,4,thriving,Unlockable,02_SVG_PLANTS/lavender_bush/lavender_bush_stage_04_thriving.svg
+Lavender Bush,5,blooming,Unlockable,02_SVG_PLANTS/lavender_bush/lavender_bush_stage_05_blooming.svg
+Berry Bush,1,seed,Unlockable,02_SVG_PLANTS/berry_bush/berry_bush_stage_01_seed.svg
+Berry Bush,2,sprout,Unlockable,02_SVG_PLANTS/berry_bush/berry_bush_stage_02_sprout.svg
+Berry Bush,3,growing,Unlockable,02_SVG_PLANTS/berry_bush/berry_bush_stage_03_growing.svg
+Berry Bush,4,thriving,Unlockable,02_SVG_PLANTS/berry_bush/berry_bush_stage_04_thriving.svg
+Berry Bush,5,blooming,Unlockable,02_SVG_PLANTS/berry_bush/berry_bush_stage_05_blooming.svg
+Peach Tree,1,seed,Unlockable,02_SVG_PLANTS/peach_tree/peach_tree_stage_01_seed.svg
+Peach Tree,2,sprout,Unlockable,02_SVG_PLANTS/peach_tree/peach_tree_stage_02_sprout.svg
+Peach Tree,3,growing,Unlockable,02_SVG_PLANTS/peach_tree/peach_tree_stage_03_growing.svg
+Peach Tree,4,thriving,Unlockable,02_SVG_PLANTS/peach_tree/peach_tree_stage_04_thriving.svg
+Peach Tree,5,blooming,Unlockable,02_SVG_PLANTS/peach_tree/peach_tree_stage_05_blooming.svg
+Apple Tree,1,seed,Unlockable,02_SVG_PLANTS/apple_tree/apple_tree_stage_01_seed.svg
+Apple Tree,2,sprout,Unlockable,02_SVG_PLANTS/apple_tree/apple_tree_stage_02_sprout.svg
+Apple Tree,3,growing,Unlockable,02_SVG_PLANTS/apple_tree/apple_tree_stage_03_growing.svg
+Apple Tree,4,thriving,Unlockable,02_SVG_PLANTS/apple_tree/apple_tree_stage_04_thriving.svg
+Apple Tree,5,blooming,Unlockable,02_SVG_PLANTS/apple_tree/apple_tree_stage_05_blooming.svg

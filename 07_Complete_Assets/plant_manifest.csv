@@ -1,0 +1,46 @@
+plant,stage,stage_name,unlock,path
+Flower,1,seed,starter,02_PLANT_SVGS/flower/stage_01_seed.svg
+Flower,2,sprout,starter,02_PLANT_SVGS/flower/stage_02_sprout.svg
+Flower,3,growing,starter,02_PLANT_SVGS/flower/stage_03_growing.svg
+Flower,4,thriving,starter,02_PLANT_SVGS/flower/stage_04_thriving.svg
+Flower,5,blooming,starter,02_PLANT_SVGS/flower/stage_05_blooming.svg
+Succulent,1,seed,starter,02_PLANT_SVGS/succulent/stage_01_seed.svg
+Succulent,2,sprout,starter,02_PLANT_SVGS/succulent/stage_02_sprout.svg
+Succulent,3,growing,starter,02_PLANT_SVGS/succulent/stage_03_growing.svg
+Succulent,4,thriving,starter,02_PLANT_SVGS/succulent/stage_04_thriving.svg
+Succulent,5,blooming,starter,02_PLANT_SVGS/succulent/stage_05_blooming.svg
+Monstera,1,seed,starter,02_PLANT_SVGS/monstera/stage_01_seed.svg
+Monstera,2,sprout,starter,02_PLANT_SVGS/monstera/stage_02_sprout.svg
+Monstera,3,growing,starter,02_PLANT_SVGS/monstera/stage_03_growing.svg
+Monstera,4,thriving,starter,02_PLANT_SVGS/monstera/stage_04_thriving.svg
+Monstera,5,blooming,starter,02_PLANT_SVGS/monstera/stage_05_blooming.svg
+Cactus,1,seed,starter,02_PLANT_SVGS/cactus/stage_01_seed.svg
+Cactus,2,sprout,starter,02_PLANT_SVGS/cactus/stage_02_sprout.svg
+Cactus,3,growing,starter,02_PLANT_SVGS/cactus/stage_03_growing.svg
+Cactus,4,thriving,starter,02_PLANT_SVGS/cactus/stage_04_thriving.svg
+Cactus,5,blooming,starter,02_PLANT_SVGS/cactus/stage_05_blooming.svg
+Sunflower,1,seed,day_7,02_PLANT_SVGS/sunflower/stage_01_seed.svg
+Sunflower,2,sprout,day_7,02_PLANT_SVGS/sunflower/stage_02_sprout.svg
+Sunflower,3,growing,day_7,02_PLANT_SVGS/sunflower/stage_03_growing.svg
+Sunflower,4,thriving,day_7,02_PLANT_SVGS/sunflower/stage_04_thriving.svg
+Sunflower,5,blooming,day_7,02_PLANT_SVGS/sunflower/stage_05_blooming.svg
+Lavender Bush,1,seed,day_30,02_PLANT_SVGS/lavender_bush/stage_01_seed.svg
+Lavender Bush,2,sprout,day_30,02_PLANT_SVGS/lavender_bush/stage_02_sprout.svg
+Lavender Bush,3,growing,day_30,02_PLANT_SVGS/lavender_bush/stage_03_growing.svg
+Lavender Bush,4,thriving,day_30,02_PLANT_SVGS/lavender_bush/stage_04_thriving.svg
+Lavender Bush,5,blooming,day_30,02_PLANT_SVGS/lavender_bush/stage_05_blooming.svg
+Berry Bush,1,seed,day_30,02_PLANT_SVGS/berry_bush/stage_01_seed.svg
+Berry Bush,2,sprout,day_30,02_PLANT_SVGS/berry_bush/stage_02_sprout.svg
+Berry Bush,3,growing,day_30,02_PLANT_SVGS/berry_bush/stage_03_growing.svg
+Berry Bush,4,thriving,day_30,02_PLANT_SVGS/berry_bush/stage_04_thriving.svg
+Berry Bush,5,blooming,day_30,02_PLANT_SVGS/berry_bush/stage_05_blooming.svg
+Peach Tree,1,seed,day_60,02_PLANT_SVGS/peach_tree/stage_01_seed.svg
+Peach Tree,2,sprout,day_60,02_PLANT_SVGS/peach_tree/stage_02_sprout.svg
+Peach Tree,3,growing,day_60,02_PLANT_SVGS/peach_tree/stage_03_growing.svg
+Peach Tree,4,thriving,day_60,02_PLANT_SVGS/peach_tree/stage_04_thriving.svg
+Peach Tree,5,blooming,day_60,02_PLANT_SVGS/peach_tree/stage_05_blooming.svg
+Apple Tree,1,seed,day_60,02_PLANT_SVGS/apple_tree/stage_01_seed.svg
+Apple Tree,2,sprout,day_60,02_PLANT_SVGS/apple_tree/stage_02_sprout.svg
+Apple Tree,3,growing,day_60,02_PLANT_SVGS/apple_tree/stage_03_growing.svg
+Apple Tree,4,thriving,day_60,02_PLANT_SVGS/apple_tree/stage_04_thriving.svg
+Apple Tree,5,blooming,day_60,02_PLANT_SVGS/apple_tree/stage_05_blooming.svg

@@ -1,0 +1,129 @@
+{
+  "brand": "Rooted: Mindful Growth",
+  "stage_threshold_logged_days": [
+    1,
+    3,
+    7,
+    14,
+    30
+  ],
+  "plants": [
+    {
+      "id": "flower",
+      "name": "Flower",
+      "unlock": "starter",
+      "description": "Purple flower that unfurls into a friendly bloom.",
+      "stages": [
+        "02_PLANT_SVGS/flower/stage_01_seed.svg",
+        "02_PLANT_SVGS/flower/stage_02_sprout.svg",
+        "02_PLANT_SVGS/flower/stage_03_growing.svg",
+        "02_PLANT_SVGS/flower/stage_04_thriving.svg",
+        "02_PLANT_SVGS/flower/stage_05_blooming.svg"
+      ]
+    },
+    {
+      "id": "succulent",
+      "name": "Succulent",
+      "unlock": "starter",
+      "description": "Round layered leaves form a lush rosette.",
+      "stages": [
+        "02_PLANT_SVGS/succulent/stage_01_seed.svg",
+        "02_PLANT_SVGS/succulent/stage_02_sprout.svg",
+        "02_PLANT_SVGS/succulent/stage_03_growing.svg",
+        "02_PLANT_SVGS/succulent/stage_04_thriving.svg",
+        "02_PLANT_SVGS/succulent/stage_05_blooming.svg"
+      ]
+    },
+    {
+      "id": "monstera",
+      "name": "Monstera",
+      "unlock": "starter",
+      "description": "Bold leafy tropical plant with recognizable split leaves.",
+      "stages": [
+        "02_PLANT_SVGS/monstera/stage_01_seed.svg",
+        "02_PLANT_SVGS/monstera/stage_02_sprout.svg",
+        "02_PLANT_SVGS/monstera/stage_03_growing.svg",
+        "02_PLANT_SVGS/monstera/stage_04_thriving.svg",
+        "02_PLANT_SVGS/monstera/stage_05_blooming.svg"
+      ]
+    },
+    {
+      "id": "cactus",
+      "name": "Cactus",
+      "unlock": "starter",
+      "description": "Friendly rounded cactus with a small pink flower.",
+      "stages": [
+        "02_PLANT_SVGS/cactus/stage_01_seed.svg",
+        "02_PLANT_SVGS/cactus/stage_02_sprout.svg",
+        "02_PLANT_SVGS/cactus/stage_03_growing.svg",
+        "02_PLANT_SVGS/cactus/stage_04_thriving.svg",
+        "02_PLANT_SVGS/cactus/stage_05_blooming.svg"
+      ]
+    },
+    {
+      "id": "sunflower",
+      "name": "Sunflower",
+      "unlock": "day_7",
+      "description": "Tall cheerful sunflower with a bright golden bloom.",
+      "stages": [
+        "02_PLANT_SVGS/sunflower/stage_01_seed.svg",
+        "02_PLANT_SVGS/sunflower/stage_02_sprout.svg",
+        "02_PLANT_SVGS/sunflower/stage_03_growing.svg",
+        "02_PLANT_SVGS/sunflower/stage_04_thriving.svg",
+        "02_PLANT_SVGS/sunflower/stage_05_blooming.svg"
+      ]
+    },
+    {
+      "id": "lavender_bush",
+      "name": "Lavender Bush",
+      "unlock": "day_30",
+      "description": "Compact lavender shrub with purple flower spikes.",
+      "stages": [
+        "02_PLANT_SVGS/lavender_bush/stage_01_seed.svg",
+        "02_PLANT_SVGS/lavender_bush/stage_02_sprout.svg",
+        "02_PLANT_SVGS/lavender_bush/stage_03_growing.svg",
+        "02_PLANT_SVGS/lavender_bush/stage_04_thriving.svg",
+        "02_PLANT_SVGS/lavender_bush/stage_05_blooming.svg"
+      ]
+    },
+    {
+      "id": "berry_bush",
+      "name": "Berry Bush",
+      "unlock": "day_30",
+      "description": "Bushy leafy plant that gradually produces purple berries.",
+      "stages": [
+        "02_PLANT_SVGS/berry_bush/stage_01_seed.svg",
+        "02_PLANT_SVGS/berry_bush/stage_02_sprout.svg",
+        "02_PLANT_SVGS/berry_bush/stage_03_growing.svg",
+        "02_PLANT_SVGS/berry_bush/stage_04_thriving.svg",
+        "02_PLANT_SVGS/berry_bush/stage_05_blooming.svg"
+      ]
+    },
+    {
+      "id": "peach_tree",
+      "name": "Peach Tree",
+      "unlock": "day_60",
+      "description": "Miniature flowering peach tree with peach-colored fruit.",
+      "stages": [
+        "02_PLANT_SVGS/peach_tree/stage_01_seed.svg",
+        "02_PLANT_SVGS/peach_tree/stage_02_sprout.svg",
+        "02_PLANT_SVGS/peach_tree/stage_03_growing.svg",
+        "02_PLANT_SVGS/peach_tree/stage_04_thriving.svg",
+        "02_PLANT_SVGS/peach_tree/stage_05_blooming.svg"
+      ]
+    },
+    {
+      "id": "apple_tree",
+      "name": "Apple Tree",
+      "unlock": "day_60",
+      "description": "Miniature apple tree with red apples and round canopy.",
+      "stages": [
+        "02_PLANT_SVGS/apple_tree/stage_01_seed.svg",
+        "02_PLANT_SVGS/apple_tree/stage_02_sprout.svg",
+        "02_PLANT_SVGS/apple_tree/stage_03_growing.svg",
+        "02_PLANT_SVGS/apple_tree/stage_04_thriving.svg",
+        "02_PLANT_SVGS/apple_tree/stage_05_blooming.svg"
+      ]
+    }
+  ]
+}

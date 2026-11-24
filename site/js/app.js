@@ -1,7 +1,8 @@
 /* Rooted app — core (storage, growth rules, router, helpers) + Home dashboard.
  * Journal, Garden and Profile views live in views.js and register themselves.
  *
- * Storage: everything is kept in this browser's localStorage (prototype only).
+ * Storage: no accounts. Everything is kept in this browser's localStorage; backups
+ * (export/restore) move a garden between devices, and persistent storage is requested.
  * Growth rule: a plant grows by the number of *different days* with at least one
  * win — not by how many wins you log — so there's no reason to pile on entries.
  * Missed days, edits and deletions never shrink a plant.
@@ -79,6 +80,145 @@
       toast("Couldn't save. Your browser storage may be full or turned off.");
     }
   }
+  /* ---------------- Backups (export / restore) ----------------
+   * Rooted has no accounts, so a backup file is how a garden moves to a new device.
+   * Restoring validates everything: the file may be old, edited, or not a Rooted file. */
+  const BACKUP_REMIND_DAYS = 21;
+  const isDateStr = (v) => typeof v === "string" && v.length < 40 && !isNaN(Date.parse(v));
+  const isDayKey = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
+  const clip = (v, n) => String(v == null ? "" : v).trim().slice(0, n);
+
+  function exportBackup() {
+    state.prefs.lastBackupAt = new Date().toISOString();
+    save();
+    const data = Object.assign({ app: "rooted", exportedAt: state.prefs.lastBackupAt }, state);
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `rooted-backup-${dayKey(new Date())}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  /** Turn untrusted backup JSON into a clean state object, or throw a friendly message. */
+  function sanitizeBackup(raw) {
+    if (!raw || typeof raw !== "object" || raw.version !== 1 || !Array.isArray(raw.plants) || !Array.isArray(raw.entries))
+      throw new Error("This doesn't look like a Rooted backup file.");
+    const plants = [];
+    const seen = new Set();
+    for (const p of raw.plants.slice(0, 500)) {
+      if (!p || typeof p.id !== "string" || !p.id || p.id.length > 40 || seen.has(p.id)) continue;
+      seen.add(p.id);
+      plants.push({
+        id: p.id,
+        name: clip(p.name, 24) || "Sprouty",
+        species: Art.SPECIES[p.species] ? p.species : "classic",
+        startedAt: isDateStr(p.startedAt) ? p.startedAt : new Date().toISOString(),
+        bloomedAt: isDateStr(p.bloomedAt) ? p.bloomedAt : null,
+        stage: Math.max(0, Math.min(4, parseInt(p.stage, 10) || 0)),
+      });
+    }
+    if (!plants.length) throw new Error("This backup doesn't contain a plant.");
+    const entries = [];
+    for (const e of raw.entries.slice(0, 50000)) {
+      if (!e || !seen.has(e.plantId) || !isDateStr(e.createdAt)) continue;
+      const text = clip(e.text, 280);
+      if (!text) continue;
+      entries.push({
+        id: typeof e.id === "string" && e.id.length <= 40 ? e.id : uid(),
+        text,
+        category: catByKey(e.category) ? e.category : null,
+        createdAt: e.createdAt,
+        plantId: e.plantId,
+        ...(isDateStr(e.updatedAt) ? { updatedAt: e.updatedAt } : {}),
+      });
+    }
+    const moods = {};
+    if (raw.moods && typeof raw.moods === "object")
+      for (const [k, v] of Object.entries(raw.moods)) if (isDayKey(k) && moodByKey(v)) moods[k] = v;
+    let current = plants.find((p) => p.id === raw.currentPlantId && !p.bloomedAt) || plants.filter((p) => !p.bloomedAt).pop();
+    if (!current) {
+      current = { id: uid(), name: "Bud", species: "classic", startedAt: new Date().toISOString(), bloomedAt: null, stage: 0 };
+      plants.push(current);
+    }
+    const motion = raw.prefs && ["system", "reduce", "full"].includes(raw.prefs.motion) ? raw.prefs.motion : "system";
+    return {
+      version: 1,
+      profile: { name: clip(raw.profile && raw.profile.name, 30), createdAt: isDateStr(raw.profile && raw.profile.createdAt) ? raw.profile.createdAt : new Date().toISOString() },
+      plants,
+      currentPlantId: current.id,
+      entries,
+      moods,
+      prefs: { motion, lastBackupAt: new Date().toISOString() },
+      lastVisit: dayKey(new Date()),
+    };
+  }
+
+  /** Let the person pick a backup file, show what's in it, and restore on confirmation. */
+  function restoreBackup() {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "application/json,.json";
+    input.addEventListener("change", () => {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) { toast("That file is too large to be a Rooted backup."); return; }
+      file.text().then((txt) => {
+        let clean;
+        try { clean = sanitizeBackup(JSON.parse(txt)); }
+        catch (err) { toast(err instanceof SyntaxError ? "That file couldn't be read as a backup." : err.message); return; }
+        const n = clean.entries.length, pl = clean.plants.length;
+        const had = state.profile && (state.entries.length || state.plants.length > 1);
+        confirmModal(
+          {
+            title: "Restore this garden?",
+            body: `This backup has <strong>${n} win${n === 1 ? "" : "s"}</strong> and <strong>${pl} plant${pl === 1 ? "" : "s"}</strong>.` +
+              (had ? " Restoring replaces the garden currently on this device." : ""),
+            confirm: "Restore garden",
+            danger: !!had,
+          },
+          () => {
+            Object.assign(state, fresh(), clean);
+            save();
+            applyMotion();
+            requestPersistence();
+            location.hash = "#/home";
+            route(true);
+            toast("Your garden is back. Welcome home.");
+          }
+        );
+      });
+    });
+    input.click();
+  }
+
+  /** Gentle reminder: after the first bloom or a week of wins, then every few weeks. */
+  function backupDue() {
+    if (!state.profile || !state.entries.length) return false;
+    const now = Date.now();
+    const p = state.prefs;
+    if (p.backupSnoozeUntil && now < Date.parse(p.backupSnoozeUntil)) return false;
+    if (!p.lastBackupAt) {
+      const bloomed = state.plants.some((pl) => pl.stage >= 4);
+      return bloomed || new Set(state.entries.map(entryDay)).size >= 7;
+    }
+    const since = Date.parse(p.lastBackupAt);
+    const newWins = state.entries.some((e) => Date.parse(e.createdAt) > since);
+    return newWins && now - since > BACKUP_REMIND_DAYS * 86400000;
+  }
+  function snoozeBackup() {
+    state.prefs.backupSnoozeUntil = new Date(Date.now() + BACKUP_REMIND_DAYS * 86400000).toISOString();
+    save();
+  }
+
+  /* Ask the browser not to auto-clear Rooted's storage (Safari otherwise may after ~7 idle days). */
+  function requestPersistence() {
+    if (!navigator.storage || !navigator.storage.persist) return Promise.resolve(false);
+    return navigator.storage.persisted().then((yes) => yes || navigator.storage.persist()).catch(() => false);
+  }
+
   function resetAll() {
     localStorage.removeItem(KEY);
     Object.assign(state, fresh());
@@ -98,11 +238,70 @@
     p.stage = computeStage(p);
     return p.stage;
   }
-  function newPlant(name) {
-    const p = { id: uid(), name: name || "Sprouty", startedAt: new Date().toISOString(), bloomedAt: null, stage: 0 };
+  function newPlant(name, species) {
+    const p = { id: uid(), name: name || "Sprouty", species: species || "classic", startedAt: new Date().toISOString(), bloomedAt: null, stage: 0 };
     state.plants.push(p);
     state.currentPlantId = p.id;
     return p;
+  }
+
+  /* ---------------- Species & unlocks ---------------- */
+  const speciesOf = (p) => (p && Art.SPECIES[p.species] ? p.species : "classic");
+  const speciesName = (p) => Art.SPECIES[speciesOf(p)].name;
+  // Unlocks use lifetime days with wins across every plant, so breaks never set anyone back.
+  const lifetimeDays = () => new Set(state.entries.map(entryDay)).size;
+  const isUnlocked = (id) => lifetimeDays() >= Art.SPECIES[id].unlock;
+  const unlockedList = () => Art.SPECIES_ORDER.filter(isUnlocked);
+
+  function plantArt(p, opts = {}) {
+    const S = Art.STAGES[p.stage];
+    return Art.renderPlant(p.stage, Object.assign({ species: speciesOf(p), label: `${p.name}, a ${speciesName(p).toLowerCase()} at the ${S.label.toLowerCase()} stage` }, opts));
+  }
+
+  /**
+   * Radio-card picker of plant types. Locked species are shown (disabled) so people
+   * can see what's ahead, with how many days with wins unlock them.
+   * opts: { starterOnly, preview: stage to draw (default 4 = blooming) }
+   */
+  function speciesPickerHTML(name, selected, opts = {}) {
+    const days = lifetimeDays();
+    const list = Art.SPECIES_ORDER.filter((id) => !opts.starterOnly || Art.SPECIES[id].unlock === 0);
+    return `<div class="species-grid">${list
+      .map((id) => {
+        const sp = Art.SPECIES[id];
+        const locked = days < sp.unlock;
+        const art = Art.renderPlant(opts.preview == null ? 4 : opts.preview, { species: id, crop: false, label: sp.name });
+        return `<label class="species-opt${locked ? " is-locked" : ""}">
+          <input type="radio" name="${name}" value="${id}"${id === selected ? " checked" : ""}${locked ? " disabled" : ""} />
+          <span class="species-art">${art}${locked ? `<span class="species-lock">${icon("lock")}</span>` : ""}</span>
+          <span class="species-name">${esc(sp.name)}</span>
+          <span class="species-meta">${locked ? `Unlocks at ${sp.unlock} days with wins` : esc(sp.desc)}</span>
+        </label>`;
+      })
+      .join("")}</div>`;
+  }
+
+  function changeSpecies(p, after) {
+    openModal(
+      `<form method="dialog" class="modal-body">
+        <h2>Change ${esc(p.name)}'s plant type</h2>
+        <p>Your progress stays exactly the same. Only the look changes.</p>
+        <fieldset class="species-field"><legend class="visually-hidden">Plant type</legend>${speciesPickerHTML("species", speciesOf(p))}</fieldset>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" value="cancel" formnovalidate>Cancel</button>
+          <button class="btn" value="ok">Save plant type</button>
+        </div>
+      </form>`,
+      (fd) => {
+        const sp = String(fd.get("species") || "");
+        if (!Art.SPECIES[sp] || !isUnlocked(sp)) return false;
+        p.species = sp;
+        save();
+        after && after();
+        toast(`${p.name} is now a ${Art.SPECIES[sp].name.toLowerCase()}.`);
+      },
+      { wide: true }
+    );
   }
 
   /* ---------------- Motion preference ---------------- */
@@ -133,9 +332,10 @@
    * A submit button with value="cancel" closes it; any other submit calls onSubmit(formData).
    * Return false from onSubmit to keep the dialog open.
    */
-  function openModal(html, onSubmit) {
+  function openModal(html, onSubmit, opts = {}) {
     const modal = $("#modal");
     const opener = document.activeElement;
+    modal.classList.toggle("modal-wide", !!opts.wide);
     modal.innerHTML = html;
     const form = $("form", modal);
     form.addEventListener("submit", (e) => {
@@ -146,7 +346,7 @@
     });
     modal.addEventListener("close", () => { if (opener && opener.focus) opener.focus(); }, { once: true });
     modal.showModal();
-    const first = $("input, textarea, select", modal);
+    const first = $("input:not([type=radio]), textarea, select", modal) || $("input:checked", modal);
     if (first) { first.focus(); if (first.select) first.select(); }
   }
 
@@ -260,7 +460,10 @@
     view.dataset.view = "onboarding";
     view.innerHTML = `
       <section class="onboard card" aria-labelledby="ob-title">
-        <div class="onboard-art">${Art.renderPlant(0, { label: "A seed resting in a terracotta pot" })}</div>
+        <figure class="onboard-art">
+          <div id="obPreview">${Art.renderPlant(4, { species: "flower" })}</div>
+          <figcaption id="obCaption">Your flower, fully bloomed</figcaption>
+        </figure>
         <form id="obForm" class="onboard-form">
           <p class="eyebrow">Welcome to Rooted</p>
           <h1 id="ob-title">Meet your plant.</h1>
@@ -273,44 +476,104 @@
             <label class="field-label" for="obPlant">Name your plant</label>
             <input class="input" id="obPlant" name="plant" value="Sprouty" maxlength="24" required />
           </div>
-          <p class="privacy-line">${icon("lock")}<span>Your entries stay in this browser on this device. Nothing is uploaded.</span></p>
+          <fieldset class="species-field">
+            <legend class="field-label">Choose your plant</legend>
+            <p class="field-hint">They all grow at the same pace. You can change it later, and more plants unlock as you go.</p>
+            ${speciesPickerHTML("species", "flower", { starterOnly: true })}
+          </fieldset>
+          <p class="privacy-line">${icon("lock")}<span>No account needed. Your garden lives on this device and is never uploaded. You can back it up anytime in Profile.</span></p>
           <button class="btn btn-lg" type="submit">Plant my seed</button>
+          <p class="restore-line">New phone or browser? <button class="link-btn" type="button" id="obRestore">Restore a backup</button></p>
         </form>
       </section>`;
+    $("#obForm").addEventListener("change", (e) => {
+      if (e.target.name !== "species") return;
+      const id = e.target.value;
+      $("#obPreview").innerHTML = Art.renderPlant(4, { species: id });
+      $("#obCaption").textContent = `Your ${Art.SPECIES[id].name.toLowerCase()}, fully bloomed`;
+    });
     $("#obForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
       state.profile = { name: String(fd.get("name") || "").trim(), createdAt: new Date().toISOString() };
-      newPlant(String(fd.get("plant") || "").trim() || "Sprouty");
+      newPlant(String(fd.get("plant") || "").trim() || "Sprouty", String(fd.get("species") || "classic"));
       state.lastVisit = dayKey(new Date());
       save();
+      requestPersistence();
       location.hash = "#/home";
       route(true);
       toast("Your seed is planted!");
     });
+    $("#obRestore").addEventListener("click", restoreBackup);
   }
 
   /* ---------------- Home / Dashboard ---------------- */
+  /* Growth tracker: 5 stage nodes on one rail. The fill moves smoothly between
+     nodes as days with wins add up, so progress is visible right after a stage-up. */
   function growthHTML(p) {
     const st = p.stage;
     const S = Art.STAGES[st];
-    const days = winDays(p);
-    let pct, hint;
-    if (st >= 4) {
-      pct = 100;
-      hint = `${esc(p.name)} has bloomed! <button class="link-btn" type="button" data-action="to-garden">Move it to your garden</button> and plant a new seed, whenever you like.`;
-    } else {
+    const last = THRESHOLDS[THRESHOLDS.length - 1];
+    const days = Math.max(winDays(p), THRESHOLDS[st]); // never show less than the stage reached
+    const today = dayKey(new Date());
+    const countedToday = plantEntries(p).some((e) => entryDay(e) === today);
+
+    // Position along the rail: each of the 4 gaps is an equal share, filled by days within it.
+    let pos = 4;
+    if (st < 4) {
       const prev = THRESHOLDS[st], next = THRESHOLDS[st + 1];
-      pct = Math.round(Math.max(0, Math.min(1, (days - prev) / (next - prev))) * 100);
-      hint = st === 0 ? "Add your first win to watch it sprout." : "Your next leaf is on its way. There's no rush to bloom.";
+      pos = st + Math.max(0, Math.min(1, (days - prev) / (next - prev)));
     }
+    const pct = (pos / 4) * 100;
+
+    const nodes = Art.STAGES.map((s, i) => {
+      const cls = i < st ? "reached" : i === st ? "reached current" : "future";
+      const dot = i <= st ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : `<span>${THRESHOLDS[i]}</span>`;
+      return `<li class="node ${cls}"><span class="node-dot">${dot}</span><span class="node-label">${s.label}</span></li>`;
+    }).join("");
+
+    let status, hint;
+    if (st >= 4) {
+      status = `<strong>${days}</strong> days with wins · fully bloomed!`;
+      hint = `<button class="link-btn" type="button" data-action="to-garden">Move ${esc(p.name)} to your garden</button> and plant a new seed, whenever you like.`;
+    } else {
+      const need = THRESHOLDS[st + 1] - days;
+      const nextLabel = Art.STAGES[st + 1].label;
+      status = st === 0 && days === 0
+        ? "Add your first win to watch it sprout."
+        : `<strong>${days}</strong> day${days === 1 ? "" : "s"} with wins · <strong>${need}</strong> more until ${nextLabel}`;
+      hint = countedToday
+        ? `${Art.leafMark()} Today counts! Your plant grows by days with wins, not how many you add.`
+        : "Your plant grows by days with wins, not how many you add. There's no rush to bloom.";
+    }
+
+    const valueText = `Stage ${st + 1} of 5, ${S.label}. ${days} of ${last} days with wins.`;
     return `
       <div class="growth-row">
         <span class="growth-label">${Art.leafMark()} Growth Progress</span>
         <span class="growth-stage">Stage ${st + 1} of 5 · ${S.label}</span>
       </div>
-      <div class="bar" role="progressbar" aria-label="Progress to the next stage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div>
+      <div class="track" role="progressbar" aria-label="Growth progress" aria-valuemin="0" aria-valuemax="${last}" aria-valuenow="${Math.min(days, last)}" aria-valuetext="${valueText}">
+        <div class="track-rail"><span class="track-fill" style="width:${pct.toFixed(1)}%"></span></div>
+        <ol class="nodes" aria-hidden="true">${nodes}</ol>
+      </div>
+      <p class="growth-status">${status}</p>
       <p class="growth-hint">${hint}</p>`;
+  }
+
+  /* Re-render the growth card, animating the fill from where it was. */
+  function updateGrowth(p) {
+    const card = $("#growthCard");
+    const oldFill = $(".track-fill", card);
+    const from = oldFill ? oldFill.style.width : null;
+    card.innerHTML = growthHTML(p);
+    const fill = $(".track-fill", card);
+    if (from && fill && from !== fill.style.width) {
+      const to = fill.style.width;
+      fill.style.width = from;
+      void fill.offsetWidth;
+      fill.style.width = to;
+    }
   }
 
   function winItem(e, opts = {}) {
@@ -371,14 +634,26 @@
 
     view.innerHTML = `
       <section class="greeting">
-        <h1>${name ? `Hey ${esc(name)}!` : "Hey there!"} Ready to grow?<span class="greet-rays" aria-hidden="true"><i></i><i></i><i></i></span></h1>
+        <h1>${name ? `Hey ${esc(name)}!` : "Hey there!"} Ready to grow?</h1>
         <p>${welcomeBack ? "Welcome back. Your garden is always here when you're ready." : "Every little achievement makes a difference."}</p>
       </section>
+      ${backupDue() ? `
+      <section class="backup-nudge card" aria-labelledby="bk-title">
+        <span class="backup-icon">${icon("shield")}</span>
+        <div class="backup-copy">
+          <h2 id="bk-title">Keep your garden safe</h2>
+          <p>Your wins live on this device. Save a backup so you can bring your garden to a new phone or browser.</p>
+        </div>
+        <div class="backup-actions">
+          <button class="btn btn-sm" type="button" data-action="backup-save">${icon("download")} Save a backup</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-action="backup-later">Not now</button>
+        </div>
+      </section>` : ""}
 
       <div class="dash">
         <section class="plant-panel" aria-labelledby="plant-heading">
           <h2 id="plant-heading" class="visually-hidden">My plant</h2>
-          <div class="plant-stage" id="plantStage">${Art.renderPlant(p.stage, { label: `${p.name}, a ${S.label.toLowerCase()}` })}</div>
+          <div class="plant-stage" id="plantStage">${plantArt(p)}</div>
           <div class="plant-name card">
             <span>My Plant: <strong id="plantName">${esc(p.name)}</strong></span>
             <button class="icon-btn" type="button" data-action="rename" aria-label="Rename your plant">${icon("pencil")}</button>
@@ -447,6 +722,7 @@
         return;
       }
       const before = p.stage;
+      const unlockedBefore = unlockedList();
       state.entries.push({ id: uid(), text, category: $("#winCat").value || null, createdAt: new Date().toISOString(), plantId: p.id });
       syncStage(p);
       save();
@@ -461,19 +737,21 @@
       const c = cheerHTML();
       $("#cheerTitle").textContent = c.title;
       $("#cheerText").textContent = c.text;
-      $("#growthCard").innerHTML = growthHTML(p);
+      updateGrowth(p);
 
       const stageEl = $("#plantStage");
       const grew = p.stage > before;
+      const fresh = unlockedList().filter((id) => !unlockedBefore.includes(id));
       if (grew) {
-        const NS = Art.STAGES[p.stage];
-        stageEl.innerHTML = Art.renderPlant(p.stage, { label: `${p.name}, a ${NS.label.toLowerCase()}` });
+        stageEl.innerHTML = plantArt(p);
         stageEl.classList.remove("grow");
         void stageEl.offsetWidth;
         stageEl.classList.add("grow");
-        toast(STAGE_UP[p.stage]);
+      }
+      if (fresh.length) {
+        toast(`New plant unlocked: ${fresh.map((id) => Art.SPECIES[id].name).join(" & ")}!`);
       } else {
-        toast(CHEERS[Math.floor(Math.random() * CHEERS.length)]);
+        toast(grew ? STAGE_UP[p.stage] : CHEERS[Math.floor(Math.random() * CHEERS.length)]);
       }
       celebrate(stageEl, grew);
     });
@@ -493,6 +771,16 @@
     const p = currentPlant();
     if (btn.dataset.action === "rename") renamePlant(p, () => route());
     if (btn.dataset.action === "to-garden") moveToGarden(p);
+    if (btn.dataset.action === "backup-save" || btn.dataset.action === "backup-later") {
+      if (btn.dataset.action === "backup-save") {
+        exportBackup();
+        toast("Backup saved. Keep that file somewhere safe.");
+      } else {
+        snoozeBackup();
+      }
+      const card = btn.closest(".backup-nudge");
+      if (card) card.remove();
+    }
   }
 
   function renamePlant(p, after) {
@@ -528,6 +816,10 @@
           <label class="field-label" for="mNew">Name your new plant</label>
           <input class="input" id="mNew" name="name" value="Bud" maxlength="24" required />
         </div>
+        <fieldset class="species-field">
+          <legend class="field-label">Choose what to grow next</legend>
+          ${speciesPickerHTML("species", speciesOf(p))}
+        </fieldset>
         <div class="modal-actions">
           <button class="btn btn-ghost" value="cancel" formnovalidate>Not yet</button>
           <button class="btn" value="ok">Move & plant a seed</button>
@@ -535,13 +827,15 @@
       </form>`,
       (fd) => {
         const n = String(fd.get("name") || "").trim();
-        if (!n) return false;
+        const sp = String(fd.get("species") || "");
+        if (!n || !Art.SPECIES[sp] || !isUnlocked(sp)) return false;
         p.bloomedAt = new Date().toISOString();
-        newPlant(n);
+        newPlant(n, sp);
         save();
         route();
         toast(`${p.name} is in your garden. A new seed is planted!`);
-      }
+      },
+      { wide: true }
     );
   }
 
@@ -577,6 +871,8 @@
     state, save, resetAll, esc, icon, uid, dayKey, entryDay, parseDay, fmtLong, fmtShort, fmtTime, byNewest,
     CATEGORIES, MOODS, THRESHOLDS, catByKey, moodByKey, catIcon, catPill, categoryOptions,
     currentPlant, plantEntries, winDays, syncStage, renamePlant, moveToGarden,
+    exportBackup, restoreBackup, requestPersistence,
+    plantArt, speciesOf, speciesName, lifetimeDays, isUnlocked, speciesPickerHTML, changeSpecies,
     toast, openModal, confirmModal, applyMotion, route,
     register: (name, fn) => { VIEWS[name] = fn; },
   };

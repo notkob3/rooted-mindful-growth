@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="potGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#F3A56D"/>
+    <stop offset="100%" stop-color="#DD7D43"/>
+  </linearGradient>
+  <linearGradient id="potRim" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#E89158"/>
+    <stop offset="100%" stop-color="#C96B35"/>
+  </linearGradient>
+  <linearGradient id="leafGrad" x1="0" y1="0" x2="0.9" y2="1">
+    <stop offset="0%" stop-color="#9DE55F"/>
+    <stop offset="100%" stop-color="#57B449"/>
+  </linearGradient>
+  <linearGradient id="leafDarkGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#85D451"/>
+    <stop offset="100%" stop-color="#479C3C"/>
+  </linearGradient>
+  <linearGradient id="trunkGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#9C6A38"/>
+    <stop offset="100%" stop-color="#7F5127"/>
+  </linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#00000022"/>
+  </filter>
+</defs>
+<ellipse cx="256" cy="432" rx="84.0" ry="16.0" fill="#00000018" /><path d="M 160.0 360.0 C 160.0 328.0, 352.0 328.0, 352.0 360.0 L 348.0 376.0 C 348.0 400.0, 164.0 400.0, 164.0 376.0 Z" fill="url(#potRim)" filter="url(#shadow)"/><ellipse cx="256" cy="360.0" rx="66.0" ry="20.0" fill="#693F26" /><path d="M 184.0 380.0 L 206.0 430.0 C 236.0 448.0, 276.0 448.0, 306.0 430.0 L 328.0 380.0 Z" fill="url(#potGrad)" filter="url(#shadow)"/><path d="M 204.0 392.0 Q 231.0 370.0 264.0 385.0 Q 246.0 420.0 204.0 392.0 Z" fill="#F7BE95" opacity="0.55"/><g transform="rotate(0 256 332)" filter="url(#shadow)"><path d="M 256 315.0 C 271.64 317.72, 273.0 335.4, 256 349.0 C 239.0 335.4, 240.36 317.72, 256 315.0 Z" fill="url(#leafGrad)" /><path d="M 249.88 324.52 C 253.96 321.12, 259.4 321.8, 256.68 329.96 C 254.98 330.98, 250.56 329.28, 249.88 324.52 Z" fill="#C9F28C" opacity="0.45"/><line x1="256" y1="317.72" x2="256" y2="343.56" stroke="#4C973B" stroke-width="4" stroke-linecap="round" /></g>
+</svg>

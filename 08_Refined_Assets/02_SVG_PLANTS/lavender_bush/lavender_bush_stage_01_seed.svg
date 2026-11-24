@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Lavender Bush – Stage 1 (Seed)" data-species="lavender_bush" data-stage="1"><title>Lavender Bush – Stage 1 (Seed)</title><defs>
+<linearGradient id="leafG" x1=".15" y1=".08" x2=".9" y2="1"><stop stop-color="#D0F478"/><stop offset=".38" stop-color="#86D642"/><stop offset="1" stop-color="#45A443"/></linearGradient>
+<linearGradient id="darkLeaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A9E15C"/><stop offset="1" stop-color="#2C8741"/></linearGradient>
+<linearGradient id="limeLeaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E2F695"/><stop offset=".55" stop-color="#9EDB4A"/><stop offset="1" stop-color="#59B83C"/></linearGradient>
+<linearGradient id="paleLeaf" x1=".1" y1=".05" x2="1" y2="1"><stop stop-color="#E4F4A1"/><stop offset=".65" stop-color="#A2D85B"/><stop offset="1" stop-color="#69B647"/></linearGradient>
+<linearGradient id="potGrad" x1="0" y1="0" x2="1" y2=".95"><stop stop-color="#F9B579"/><stop offset=".52" stop-color="#E88B52"/><stop offset="1" stop-color="#BD6038"/></linearGradient>
+<linearGradient id="rimGrad" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFBD82"/><stop offset=".7" stop-color="#ED8D55"/><stop offset="1" stop-color="#CE6C44"/></linearGradient>
+<linearGradient id="grassGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D7ED89"/><stop offset="1" stop-color="#79B743"/></linearGradient>
+<linearGradient id="seedGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF4C4"/><stop offset=".45" stop-color="#F5C466"/><stop offset="1" stop-color="#D58A3A"/></linearGradient>
+<linearGradient id="cactusGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#B7E660"/><stop offset=".65" stop-color="#65BB3A"/><stop offset="1" stop-color="#2E8741"/></linearGradient>
+<linearGradient id="pinkG" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFD0DF"/><stop offset=".55" stop-color="#F786AC"/><stop offset="1" stop-color="#D9548E"/></linearGradient>
+<linearGradient id="petalPurple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E6C4FF"/><stop offset=".5" stop-color="#AD6FE7"/><stop offset="1" stop-color="#8A49C6"/></linearGradient>
+<linearGradient id="yellowG" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFED7A"/><stop offset=".5" stop-color="#FFCA33"/><stop offset="1" stop-color="#F0A928"/></linearGradient>
+<linearGradient id="berryG" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E2B1FF"/><stop offset=".5" stop-color="#9561D2"/><stop offset="1" stop-color="#6833A1"/></linearGradient>
+<linearGradient id="purpleG" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E7CBFC"/><stop offset="1" stop-color="#8B59D0"/></linearGradient>
+<linearGradient id="peachG" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFE1A8"/><stop offset=".45" stop-color="#FFB57E"/><stop offset="1" stop-color="#EC7970"/></linearGradient>
+<linearGradient id="appleG" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFB3A6"/><stop offset=".45" stop-color="#F45C4F"/><stop offset="1" stop-color="#C8363C"/></linearGradient>
+</defs>
+<g id="ground" data-layer="ground"><ellipse cx="255" cy="452" rx="163" ry="16" fill="#6E613E" opacity=".16"/><ellipse cx="256" cy="440" rx="166" ry="25" fill="#A6D95D" /><path d="M93 436 Q155 403 223 423 Q297 394 416 436 Q344 454 254 456 Q160 451 93 436Z" fill="url(#grassGrad)" /><path d="M122 439 Q119 408 137 400 Q141 426 134 438 Q149 405 163 416 Q150 440 141 444" fill="url(#darkLeaf)" /><path d="M363 443 Q364 408 376 399 Q383 421 377 441 Q391 417 403 422 Q396 439 385 444" fill="url(#leafG)" /><ellipse cx="167" cy="441" rx="12" ry="6" fill="#C0DDA0" opacity=".72"/><ellipse cx="325" cy="445" rx="9" ry="4" fill="#D8E6C3" opacity=".65"/></g>
+<g id="seed" data-layer="seed"><ellipse cx="256" cy="413" rx="28" ry="8" fill="#5F382A" opacity=".45"/><g transform="translate(256 408) rotate(-26)"><path d="M0 -22 C-25 -20 -30 4 -6 18 C18 28 35 -2 0 -22 Z" fill="url(#seedGrad)" /><path d="M-9 -8 Q4 -14 11 -6" fill="none" stroke="#FFF0BE" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".78"/></g></g></svg>

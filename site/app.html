@@ -5,7 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Rooted — My Plant</title>
   <meta name="theme-color" content="#F8F5EC" />
+  <script>/* apply saved or system theme before first paint (no flash) */(function(){try{var t=localStorage.getItem("rooted:theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(t==="dark")document.documentElement.classList.add("dark");}catch(e){}})();</script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Rooted" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -16,14 +23,15 @@
   <a class="skip-link" href="#view">Skip to content</a>
 
   <header class="app-header">
-    <a class="logo" href="index.html" aria-label="Rooted — back to the home page"><span data-art="logo"></span>Rooted</a>
+    <a class="logo" href="index.html" aria-label="Rooted: Mindful Growth, back to the home page"><img class="logo-img logo-img-light" src="assets/logo/rooted-logo.png?v=4" alt="" width="877" height="240" /><img class="logo-img logo-img-dark" src="assets/logo/rooted-logo-dark.png?v=4" alt="" width="877" height="240" /></a>
     <nav class="app-nav" aria-label="App">
       <a href="#/home" data-route="home"><span data-icon="home"></span><span>Home</span></a>
       <a href="#/garden" data-route="garden"><span data-icon="garden"></span><span>My Garden</span></a>
       <a href="#/journal" data-route="journal"><span data-icon="journal"></span><span>Journal</span></a>
       <a href="#/profile" data-route="profile"><span data-icon="profile"></span><span>Profile</span></a>
     </nav>
-    <a class="avatar" href="#/profile" aria-label="Your profile"><span data-art="avatar"></span></a>
+    <span data-theme-toggle data-size="44"></span>
+    <a class="avatar" href="#/profile" aria-label="Your profile"><img src="assets/logo/rooted-icon.svg" alt="" width="30" height="30" /></a>
   </header>
 
   <main id="view" class="view" tabindex="-1"></main>
@@ -31,6 +39,8 @@
   <div class="toast-region" role="status" aria-live="polite"></div>
   <dialog class="modal" id="modal"></dialog>
 
+  <script src="js/pwa.js"></script>
+  <script src="js/theme-toggle.js"></script>
   <script src="js/art.js"></script>
   <script src="js/app.js"></script>
   <script src="js/views.js"></script>

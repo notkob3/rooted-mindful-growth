@@ -6,7 +6,14 @@
   <title>Rooted — Small Wins. Real Growth.</title>
   <meta name="description" content="Rooted is a gentle daily-reflection space. Celebrate everyday achievements and watch an illustrated plant grow with you." />
   <meta name="theme-color" content="#F8F5EC" />
+  <script>/* apply saved or system theme before first paint (no flash) */(function(){try{var t=localStorage.getItem("rooted:theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(t==="dark")document.documentElement.classList.add("dark");}catch(e){}})();</script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Rooted" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -18,15 +25,15 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="index.html" aria-label="Rooted home"><span data-art="logo"></span>Rooted</a>
+      <a class="logo" href="index.html"><img class="logo-img logo-img-light" src="assets/logo/rooted-logo.png?v=4" alt="Rooted: Mindful Growth" width="877" height="240" /><img class="logo-img logo-img-dark" src="assets/logo/rooted-logo-dark.png?v=4" alt="Rooted: Mindful Growth" width="877" height="240" /></a>
       <button class="icon-btn menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span data-icon="menu"></span></button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <a href="#how">How It Works</a>
         <a href="#features">Features</a>
         <a href="#about">About</a>
-        <a class="btn btn-soft btn-sm" href="app.html">Log In</a>
-        <a class="btn btn-sm" href="app.html">Get Started</a>
+        <a class="btn btn-sm" href="app.html">Open My Garden</a>
       </nav>
+      <span data-theme-toggle data-size="44"></span>
     </div>
   </header>
 
@@ -42,6 +49,7 @@
             <a class="btn btn-lg" href="app.html">Start Growing</a>
             <a class="btn btn-lg btn-outline" href="#how">See How It Works</a>
           </div>
+          <p class="hero-note"><span data-icon="lock"></span><span>No account needed. Your garden lives on this device, and you can back it up anytime.</span></p>
         </div>
         <div class="hero-plant" data-art="hero-plant"></div>
       </div>
@@ -89,7 +97,7 @@
           <li class="feature card">
             <span class="feature-icon fi-lavender" data-icon="lock"></span>
             <h3>Private by default</h3>
-            <p>Your reflections are yours. In this prototype, they stay in your own browser and never leave your device.</p>
+            <p>No account, no sign-up. Your reflections stay on your own device and are never uploaded. Save a backup to move them to a new phone.</p>
           </li>
           <li class="feature card">
             <span class="feature-icon fi-terracotta" data-icon="journal"></span>
@@ -124,7 +132,7 @@
       <div class="container cta-inner">
         <div>
           <h2 id="cta-title">Plant your first seed today.</h2>
-          <p>It takes less than a minute. There's no rush to bloom.</p>
+          <p>It takes less than a minute, with no sign-up. There's no rush to bloom.</p>
         </div>
         <a class="btn btn-lg cta-btn" href="app.html">Start Growing</a>
       </div>
@@ -133,11 +141,13 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <a class="logo logo-sm" href="index.html"><span data-art="logo"></span>Rooted</a>
-      <p>Small Wins. Real Growth. · A design prototype. Your entries are saved only in this browser.</p>
+      <a class="logo logo-sm" href="index.html"><img class="logo-img logo-img-light" src="assets/logo/rooted-logo.png?v=4" alt="Rooted: Mindful Growth" width="877" height="240" /><img class="logo-img logo-img-dark" src="assets/logo/rooted-logo-dark.png?v=4" alt="Rooted: Mindful Growth" width="877" height="240" /></a>
+      <p>Small Wins. Real Growth. · No account needed: your garden stays on your device, and you can back it up anytime.</p>
     </div>
   </footer>
 
+  <script src="js/pwa.js"></script>
+  <script src="js/theme-toggle.js"></script>
   <script src="js/art.js"></script>
   <script src="js/landing.js"></script>
 </body>
