@@ -302,7 +302,7 @@ html.dark .plot-empty .plot-name { background: rgba(27, 38, 32, 0.75); }
   background: rgba(255, 240, 214, 0.55);
 }
 .plot-empty .plot-name { background: rgba(255, 253, 248, 0.7); color: var(--muted); font-weight: 700; }
-.plant-detail { display: grid; gap: var(--s3); }
+.plant-detail { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
 .detail-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s2); }
 .detail-head h2 { font-size: 1.8rem; color: var(--forest); }
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; }
@@ -310,13 +310,13 @@ html.dark .plot-empty .plot-name { background: rgba(27, 38, 32, 0.75); }
 .facts dt { font-size: 0.82rem; font-weight: 800; color: var(--muted); }
 .facts dd { margin: 2px 0 0; font-weight: 900; font-size: 1.05rem; }
 .moments-title { font-size: 1.05rem; }
-.moments { display: grid; gap: 6px; }
+.moments { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
 .moments a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; background: var(--cream); text-decoration: none; color: var(--charcoal); }
 .moments a:hover { background: var(--sage-soft); }
 .moments .win-icon { width: 32px; height: 32px; border-radius: 10px; }
 .m-text { flex: 1; min-width: 0; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .m-date { font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
-.plant-detail > .btn { justify-self: start; }
+.plant-detail > .btn { justify-self: start; max-width: 100%; white-space: normal; text-align: center; overflow-wrap: anywhere; }
 
 /* ---------- Profile ---------- */
 .profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); align-items: start; }
